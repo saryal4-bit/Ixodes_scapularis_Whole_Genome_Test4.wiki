@@ -36,16 +36,16 @@ GCA_031841145.2 | Gulia-Nuss IscapMGN assembly | 2.47 Gbp |
 
 Location: Can I use our project directory? I need suggestions for this.
 
-##4. Analyses and tools
+## 4. Analyses and tools
 
 I will follow the analysis tools that we used in class.
 fastplong, hifiasm — conda, BBMap, Juicebox, compleasm, Helixer, minimap2 
 
-##5. Fall Back
+## 5. Fall Back
 * I am really new to this. 
 * Data size is very high. 
 
-##6. What I need from you?
+## 6. What I need from you?
 * Guidance
 * Resources to run the analysis
 
