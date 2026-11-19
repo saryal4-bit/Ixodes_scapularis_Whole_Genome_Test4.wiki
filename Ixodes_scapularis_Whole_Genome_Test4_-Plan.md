@@ -6,7 +6,7 @@ Whole-genome HiFi assembly and Hi-C scaffolding of Ixodes scapularis (~2.2 Gbp),
 * Scaffold those contigs with the Hi-C run SRR18358741 from another Gulia-Nuss Hi-C assembly (GCA_031841145.2) (IScGN Genome)
 * Curate and visualize the contact map in Juicebox, documenting any manual corrections.
 * Evaluate contiguity, completeness, consensus accuracy, and structural agreement against two published references.
-* Annotate with miniprot + IsoSeq evidence and compare gene recovery to the RefSeq annotation
+* Annotate and compare gene recovery to the RefSeq annotation
 * If possible, I will try to compare all three assemblies for my gene of interest.
 
 ## 2. The question. What will you be able to say at the end that you can't say now?
