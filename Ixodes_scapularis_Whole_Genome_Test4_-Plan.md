@@ -24,15 +24,14 @@ SRX9548588 | Pal_Lab_Ix_scap_low_HiFi | Sequel II | 2.3 M | 20.5 Gb | 12.9 GB
 SRX9548587 | Pal_Lab_Ix_scap_low_HiFi | Sequel II | 2.3 M | 19.7 Gb | 12.1 GB
 
 Hi-C Data and Other data
-
-Accession | Type | Bases | 
--- | -- | -- | --
-SRR18358741 | Hi-C/Chicago, NovaSeq 6000, PAIRED, 274.1 M spots | 78.2 Gb (30.9 GB) |
-SRX9548589 | Illumina NovaSeq, 374.1 M spots | 111.6 Gb (35.9 GB) |
-SRX* 9548586 | IsoSeq hq transcripts, 142 k spots | 337.6 Mb |
-SRX9548585 | IsoSeq HiFi | 5.4 Gb | 
-GCF_016920785.2 | Pal-lab reference, FASTA + GFF | 2.23 Gbp | 
-GCA_031841145.2 | Gulia-Nuss IscapMGN assembly | 2.47 Gbp | 
+| Accession | Type / Description | Bases / Data Volume |
+|---|---|---|
+| SRR18358741 | Hi-C/Chicago, Illumina NovaSeq 6000, Paired-end | 274.1 M spots; 78.2 Gb (30.9 GB) |
+| SRX9548589 | Illumina NovaSeq | 374.1 M spots; 111.6 Gb (35.9 GB) |
+| SRX9548586 | Iso-Seq high-quality (HQ) transcripts | 142 K spots; 337.6 Mb |
+| SRX9548585 | Iso-Seq HiFi | 5.4 Gb |
+| GCF_016920785.2 | Pal-lab reference genome (FASTA + GFF) | 2.23 Gbp |
+| GCA_031841145.2 | Gulia-Nuss *Ixodes scapularis* MGN assembly | 2.47 Gbp |
 
 Location: Can I use our project directory? I need suggestions for this.
 
