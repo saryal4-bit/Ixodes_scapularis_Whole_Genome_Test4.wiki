@@ -2,7 +2,6 @@ Data Download
 
 Conda Environment
 ```bash
-# General tools used in this lab.
 conda create -n assembly fastp fastplong hifiasm oatk samtools gfatools bbmap
 
 # Environment for compleasm because it clashes with oatk.
@@ -25,6 +24,22 @@ cd ncbi_data
 ```bash
 mkdir hifi_reads
 cd hifi_reads
+
+#Checking all SRAs are working
+srapath SRX9548590
+sra-stat --quick SRX9548590
+
+srapath SRX9548591
+sra-stat --quick SRX9548591
+
+srapath SRX9548587
+sra-stat --quick SRX9548587
+
+srapath SRX9548588
+sra-stat --quick SRX9548588
+```
+
+```bash
 nano hifi_reads.qsh
 
 #!/bin/bash
@@ -34,7 +49,7 @@ nano hifi_reads.qsh
 #SBATCH -A ISAAC-UTK0505
 #SBATCH --partition=short
 #SBATCH --qos=short
-#SBATCH --time=02:00:00
+#SBATCH --time=04:00:00
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=saryal4@vols.utk.edu
 
