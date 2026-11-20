@@ -29,7 +29,7 @@ cd hifi_reads
 srapath SRR13103088
 sra-stat --quick SRR13103088
 
-srapath SRR13103090
+srapath SRR13103089
 sra-stat --quick SRR13103089
 
 srapath SRR13103090
@@ -58,31 +58,31 @@ eval "$(conda shell.bash hook)"
 conda activate sra
 
 # Pal-lab Genome (GCF_016920785.2)
-# HiFi sequencing of Ixodes Scapularis Ultra low Input (SRX9548590 and SRX9548591)
-prefetch SRX9548590
-fasterq-dump SRX9548590
+# HiFi sequencing of Ixodes Scapularis Ultra low Input
+prefetch SRR13103088
+fasterq-dump SRR13103088
 
-prefetch SRX9548591
-fasterq-dump SRX9548591
+prefetch SRR13103089
+fasterq-dump SRR13103089
 
-# HiFi sequencing of Ixodes Scapularis low Input (SRX9548587 and SRX9548588)
-prefetch SRX9548587
-fasterq-dump SRX9548587
+# HiFi sequencing of Ixodes Scapularis low Input
+prefetch SRR13103090
+fasterq-dump SRR13103090
 
-prefetch SRX9548588
-fasterq-dump SRX9548588
+prefetch SRR13103091
+fasterq-dump SRR13103091
 
 # Compress
 pigz *.fastq 
 
 # Clean up the large temporary directories left behind
-rm -rf SRX9548590 SRX9548591 SRX9548588 SRX9548587
+rm -rf SRR13103088 SRR13103089 SRR13103090 SRR13103091
 
 # Rename read files to have meaningful names
-mv SRX9548590.fastq.gz Pal_Lab_Ix_scap_uli_HiFi90.fq.gz
-mv SRX9548591.fastq.gz Pal_Lab_Ix_scap_uli_HiFi91.fq.gz
-mv SRX9548588.fastq.gz Pal_Lab_Ix_scap_low_HiFi88.fq.gz
-mv SRX9548587.fastq.gz Pal_Lab_Ix_scap_low_HiFi87.fq.gz
+mv SRR13103088.fastq.gz Pal_Lab_Ix_scap_uli_HiFi90.fq.gz
+mv SRR13103089.fastq.gz Pal_Lab_Ix_scap_uli_HiFi91.fq.gz
+mv SRR13103090.fastq.gz Pal_Lab_Ix_scap_low_HiFi88.fq.gz
+mv SRR13103091.fastq.gz Pal_Lab_Ix_scap_low_HiFi87.fq.gz
 
 ```
 Question from Previous Step "How to know how much time requires"
