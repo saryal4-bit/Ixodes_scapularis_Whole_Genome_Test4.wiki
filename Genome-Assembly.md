@@ -47,8 +47,8 @@ conda activate sra
 prefetch SRX9548590
 fasterq-dump SRX9548590
 
-prefetch SRX9548590
-fasterq-dump SRX9548590
+prefetch SRX9548591
+fasterq-dump SRX9548591
 
 # HiFi sequencing of Ixodes Scapularis low Input (SRX9548587 and SRX9548588)
 prefetch SRX9548587
@@ -65,7 +65,7 @@ rm -rf SRX9548590 SRX9548591 SRX9548588 SRX9548587
 
 # Rename read files to have meaningful names
 mv SRX9548590.fastq.gz Pal_Lab_Ix_scap_uli_HiFi90.fq.gz
-mv SRX9548591.fastq.gz Pal_Lab_Ix_scap_uli_HiFi90.fq.gz
+mv SRX9548591.fastq.gz Pal_Lab_Ix_scap_uli_HiFi91.fq.gz
 mv SRX9548588.fastq.gz Pal_Lab_Ix_scap_low_HiFi88.fq.gz
 mv SRX9548587.fastq.gz Pal_Lab_Ix_scap_low_HiFi87.fq.gz
 
@@ -91,6 +91,10 @@ nano hi-c_reads.qsh
 #SBATCH --time=02:00:00
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=saryal4@vols.utk.edu
+
+# Activate the conda environment
+eval "$(conda shell.bash hook)"
+conda activate sra
 
 #Ixodes scapularis Genome sequencing (SRR18358741) from IscGN genome (GCA_031841145.2) 
 #Hi-C/Chicago, Illumina NovaSeq 6000, Paired-end
