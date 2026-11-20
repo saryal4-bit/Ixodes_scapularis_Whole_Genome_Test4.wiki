@@ -36,6 +36,8 @@ Trimming the short reads
 #SBATCH -o outfiles/%x_%A_%a.out
 #SBATCH -e outfiles/%x_%A_%a.err
 #SBATCH --time=3:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=saryal4@vols.utk.edu
 
 # activate conda environment
 eval "$(conda shell.bash hook)"
@@ -68,4 +70,42 @@ fastp -i ${READ_1} -o ${TRIMMED_READ_1} \
         --thread 16 \
         --json ${PREFIX}.json \
         --html ${PREFIX}.html
+```
+
+Trimming Long Reads
+```bash
+#!/bin/bash
+#SBATCH --job-name=fastplong
+#SBATCH --nodes=1
+#SBATCH --ntasks=16
+#SBATCH --mem=60G
+#SBATCH -A ACF-UTK0011
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=3:00:00
+#SBATCH -o outfiles/%x_%A.out
+#SBATCH -e outfiles/%x_%A.err
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=saryal4@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate fastplong
+module load samtools
+
+# Define variables
+FASTQ=dd_as111_100X.fastq.gz
+TRIMMED_FASTQ=$(basename $FASTQ | sed 's/.fastq.gz/.trimmed.fastq/')
+FAILED_FASTQ=$(basename $FASTQ | sed 's/.fastq.gz/.FAILED.fastq/')
+PREFIX=$(basename $FASTQ | sed 's/.fastq.gz//')
+
+# Run fastplong
+fastplong \
+        --in $FASTQ \
+        --out $TRIMMED_FASTQ \
+        --disable_quality_filtering \
+        --thread 16 \
+        --json ${PREFIX}.fastplong-report.json \
+        --html ${PREFIX}.fastplong-report.html
+
+bgzip $TRIMMED_FASTQ
 ```
