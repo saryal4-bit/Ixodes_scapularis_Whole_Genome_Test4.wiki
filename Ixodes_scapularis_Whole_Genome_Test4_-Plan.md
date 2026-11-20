@@ -16,22 +16,22 @@ Whole-genome HiFi assembly and Hi-C scaffolding of Ixodes scapularis (~2.2 Gbp),
 ## 3. Data. Species, accessions/BioProjects, genome sizes, file sizes, assembly quality stats. Where it will live on disk. Confirm you have already located it.
 
 HiFi reads — the assembly input
-Accession | Library | Platform | Spots | Bases | Download
--- | -- | -- | -- | -- | --
-SRX9548591 | Pal_Lab_Ix_scap_uli_HiFi | Sequel II | 2.6 M | 27.7 Gb | 17.1 GB
-SRX9548590 | Pal_Lab_Ix_scap_uli_HiFi | Sequel II | 2.4 M | 25.6 Gb | 16.6 GB
-SRX9548588 | Pal_Lab_Ix_scap_low_HiFi | Sequel II | 2.3 M | 20.5 Gb | 12.9 GB
-SRX9548587 | Pal_Lab_Ix_scap_low_HiFi | Sequel II | 2.3 M | 19.7 Gb | 12.1 GB
+Accession (EXP) |Accession (Run) | Library | Platform | Spots | Bases | Download
+-- | -- |-- | -- | -- | -- | --
+SRX9548591 | SRR13103088 |Pal_Lab_Ix_scap_uli_HiFi | Sequel II | 2.6 M | 27.7 Gb | 17.1 GB
+SRX9548590 | SRR13103089 |Pal_Lab_Ix_scap_uli_HiFi | Sequel II | 2.4 M | 25.6 Gb | 16.6 GB
+SRX9548588 | SRR13103090 |Pal_Lab_Ix_scap_low_HiFi | Sequel II | 2.3 M | 20.5 Gb | 12.9 GB
+SRX9548587 | SRR13103091 |Pal_Lab_Ix_scap_low_HiFi | Sequel II | 2.3 M | 19.7 Gb | 12.1 GB
 
 Hi-C Data and Other data
-| Accession | Type / Description | Bases / Data Volume |
-|---|---|---|
-| SRR18358741 | Hi-C/Chicago, Illumina NovaSeq 6000, Paired-end | 274.1 M spots; 78.2 Gb (30.9 GB) |
-| SRX9548589 | Illumina NovaSeq | 374.1 M spots; 111.6 Gb (35.9 GB) |
-| SRX9548586 | Iso-Seq high-quality (HQ) transcripts | 142 K spots; 337.6 Mb |
-| SRX9548585 | Iso-Seq HiFi | 5.4 Gb |
-| GCF_016920785.2 | Pal-lab reference genome (FASTA + GFF) | 2.23 Gbp |
-| GCA_031841145.2 | Gulia-Nuss *Ixodes scapularis* MGN assembly | 2.47 Gbp |
+| Accession (EXP) | Accession (EXP) | Type / Description | Bases / Data Volume |
+|---|---|---|---|
+| SRX14493459|  SRR18358741 |Hi-C/Chicago, Illumina NovaSeq 6000, Paired-end | 274.1 M spots; 78.2 Gb (30.9 GB) |
+| SRX9548589 |  SRR13103093  |Illumina NovaSeq | 374.1 M spots; 111.6 Gb (35.9 GB) |
+| SRX9548586 |  SRR13103092 |Iso-Seq high-quality (HQ) transcripts | 142 K spots; 337.6 Mb |
+| SRX9548585 |  SRR13103094 |Iso-Seq HiFi | 5.4 Gb |
+| GCF_016920785.2 |  - |Pal-lab reference genome (FASTA + GFF) | 2.23 Gbp |
+| GCA_031841145.2 |  - |Gulia-Nuss *Ixodes scapularis* MGN assembly | 2.47 Gbp |
 
 Location: Can I use our project directory? I need suggestions for this.
 
