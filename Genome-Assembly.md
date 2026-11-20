@@ -135,7 +135,7 @@ nano other_reads
 
 ```
 #!/bin/bash
-#SBATCH --job-name hi-c_reads
+#SBATCH --job-name other_reads
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=10
 #SBATCH -A ISAAC-UTK0505
