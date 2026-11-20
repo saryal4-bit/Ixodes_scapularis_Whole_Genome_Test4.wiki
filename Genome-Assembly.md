@@ -124,7 +124,8 @@ pigz *.fastq
 rm -rf SRR18358741
 
 # Rename read files to have meaningful names
-mv SRR18358741.fastq.gz Isc_GN_Hi-C_Chicago_PE.fq.gz
+mv SRR18358741_1.fastq.gz Isc_GN_Hi-C_Chicago_1.fq.gz
+mv SRR18358741_2.fastq.gz Isc_GN_Hi-C_Chicago_2.fq.gz
 ```
 
 
