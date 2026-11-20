@@ -79,10 +79,10 @@ pigz *.fastq
 rm -rf SRR13103088 SRR13103089 SRR13103090 SRR13103091
 
 # Rename read files to have meaningful names
-mv SRR13103088.fastq.gz Pal_Lab_Ix_scap_uli_HiFi90.fq.gz
-mv SRR13103089.fastq.gz Pal_Lab_Ix_scap_uli_HiFi91.fq.gz
-mv SRR13103090.fastq.gz Pal_Lab_Ix_scap_low_HiFi88.fq.gz
-mv SRR13103091.fastq.gz Pal_Lab_Ix_scap_low_HiFi87.fq.gz
+mv SRR13103088.fastq.gz Pal_Lab_Ix_scap_uli_HiFi88.fq.gz
+mv SRR13103089.fastq.gz Pal_Lab_Ix_scap_uli_HiFi89.fq.gz
+mv SRR13103090.fastq.gz Pal_Lab_Ix_scap_low_HiFi90.fq.gz
+mv SRR13103091.fastq.gz Pal_Lab_Ix_scap_low_HiFi91.fq.gz
 
 ```
 Question from Previous Step "How to know how much time requires"
