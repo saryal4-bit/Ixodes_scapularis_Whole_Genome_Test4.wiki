@@ -130,7 +130,7 @@ mv SRR18358741_2.fastq.gz Isc_GN_Hi-C_Chicago_2.fq.gz
 ## Other Reads from Pal lab
 ```bash
 mkdir other_reads
-nano other_reads
+nano other_reads.qsh
 ```
 
 ```
