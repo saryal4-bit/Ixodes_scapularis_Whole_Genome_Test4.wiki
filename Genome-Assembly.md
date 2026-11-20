@@ -1,4 +1,4 @@
-Data Download
+## Data Download
 
 Conda Environment
 ```bash
@@ -128,81 +128,85 @@ mv SRR18358741_1.fastq.gz Isc_GN_Hi-C_Chicago_1.fq.gz
 mv SRR18358741_2.fastq.gz Isc_GN_Hi-C_Chicago_2.fq.gz
 ```
 
-
-Other Reads from Pal lab
+# Other Reads from Pal lab
 ```bash
-mkdir Other_reads
-
-#Illumina NovaSeq from pal lab
-prefetch SRX9548589
-fasterq-dump SRX9548589
-
-# Compress
-pigz *.fastq 
-
-# Clean up the large temporary directories left behind
-rm -rf SRX9548589
-
-# Rename read files to have meaningful names
-mv SRX9548589.fastq.gz Pal_Lab_Ix_scap_ILM.fq.gz
-
-#Iso-Seq high-quality (HQ) transcripts from pal lab
-prefetch SRX9548586
-fasterq-dump SRX9548586
-
-# Compress
-pigz *.fastq 
-
-# Clean up the large temporary directories left behind
-rm -rf SRX9548586
-
-# Rename read files to have meaningful names
-mv SRX9548586.fastq.gz Pal_Lab_Ix_scap_IsoSeq_hq_transcripts.fq.gz
-
-#Iso-Seq HiFi from pal lab
-prefetch SRX9548585
-fasterq-dump SRX9548585
-
-# Compress
-pigz *.fastq 
-
-# Clean up the large temporary directories left behind
-rm -rf SRX9548585
-
-# Rename read files to have meaningful names
-mv SRX9548585.fastq.gz Pal_Lab_Ix_scap_IsoSeq_HiFi.fq.gz
+mkdir other_reads
+nano other_reads
 ```
 
-Refrence Assembly
+```
+#!/bin/bash
+#SBATCH --job-name hi-c_reads
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=10
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=04:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=saryal4@vols.utk.edu
+
+# Activate the conda environment
+eval "$(conda shell.bash hook)"
+conda activate sra
+
+#Illumina NovaSeq from pal lab
+prefetch SRR13103093
+fasterq-dump SRR13103093
+
+# Compress
+pigz *.fastq 
+
+# Clean up the large temporary directories left behind
+rm -rf SRR13103093
+
+# Rename read files to have meaningful names
+mv SRR13103093.fastq.gz Pal_Lab_Ix_scap_ILM.fq.gz
+
+#Iso-Seq high-quality (HQ) transcripts from pal lab
+prefetch SRR13103092
+fasterq-dump SRR13103092
+
+# Compress
+pigz *.fastq 
+
+# Clean up the large temporary directories left behind
+rm -rf SRR13103092
+
+# Rename read files to have meaningful names
+mv SRR13103092.fastq.gz Pal_Lab_Ix_scap_IsoSeq_hq_transcripts.fq.gz
+
+#Iso-Seq HiFi from pal lab
+prefetch SRR13103094
+fasterq-dump SRR13103094
+
+# Compress
+pigz *.fastq 
+
+# Clean up the large temporary directories left behind
+rm -rf SRR13103094
+
+# Rename read files to have meaningful names
+mv SRR13103094.fastq.gz Pal_Lab_Ix_scap_IsoSeq_HiFi.fq.gz
+```
+
+# Reference Assembly
 
 Pal-lab reference genome
 ```bash
+mkdir reference
+conda install -c conda-forge -n cli ncbi-datasets-cli
+conda activate cli
+
 #Pal-Assembly
-prefetch GCF_016920785.2
-fasterq-dump GCF_016920785.2
-
-# Compress
-pigz *.fastq 
-
-# Clean up the large temporary directories left behind
-rm -rf GCF_016920785.2
-
-# Rename read files to have meaningful names
-mv GCF_016920785.2.fastq.gz Pal-lab_reference_genome.fq.gz
+datasets download genome accession GCF_016920785.2 --include genome,gff3 --filename Pal-lab.zip
+unzip Pal-lab.zip
 ```
 
 Gulia-Nuss Ixodes scapularis MGN assembly
 ```bash
 #Isc-GN-Assembly
-prefetch GCA_031841145.2
-fasterq-dump GCA_031841145.2
+datasets download genome accession GCA_031841145.2 --include genome,gff3 --filename Isc-GN-Assembly.zip
+unzip Isc-GN-Assembly.zip
 
-# Compress
-pigz *.fastq 
-
-# Clean up the large temporary directories left behind
-rm -rf GCA_031841145.2
-
-# Rename read files to have meaningful names
-mv GCA_031841145.2.fastq.gz Isc-GN-Assembly.fq.gz
 ```
