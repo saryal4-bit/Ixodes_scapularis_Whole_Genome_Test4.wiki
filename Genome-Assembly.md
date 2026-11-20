@@ -21,7 +21,7 @@ cd ncbi_data
 ```
 
 
-Hi-Fi Reads from Pal lab
+# Hi-Fi Reads from Pal lab
 ```bash
 mkdir hifi_reads
 cd hifi_reads
@@ -70,12 +70,27 @@ mv SRX9548588.fastq.gz Pal_Lab_Ix_scap_low_HiFi88.fq.gz
 mv SRX9548587.fastq.gz Pal_Lab_Ix_scap_low_HiFi87.fq.gz
 
 ```
+Question from Previous Step "How to know how much time requires"
 
 
-Hi-Creads from Gulia-Nuss Ixodes scapularis MGN assembly
+# Hi-Creads from Gulia-Nuss Ixodes scapularis MGN assembly
 
 ```bash
+cd /lustre/isaac24/proj/UTK0505/saryal4/test4/ncbi_data
 mkdir Hi-C_reads
+
+nano hi-c_reads.qsh
+
+#!/bin/bash
+#SBATCH --job-name fastplong
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=10
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=02:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=saryal4@vols.utk.edu
 
 #Ixodes scapularis Genome sequencing (SRR18358741) from IscGN genome (GCA_031841145.2) 
 #Hi-C/Chicago, Illumina NovaSeq 6000, Paired-end
@@ -91,6 +106,8 @@ rm -rf SRR18358741
 # Rename read files to have meaningful names
 mv SRR18358741.fastq.gz Isc_GN_Hi-C_Chicago_PE.fq.gz
 ```
+
+
 Other Reads from Pal lab
 ```bash
 mkdir Other_reads
