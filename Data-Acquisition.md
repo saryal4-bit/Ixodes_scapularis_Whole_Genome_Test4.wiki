@@ -1,13 +1,4 @@
 # Data Download
-
-Conda Environment
-```bash
-conda create -n assembly fastp fastplong hifiasm oatk samtools gfatools bbmap
-
-# Environment for compleasm because it clashes with oatk.
-conda create -n compleasm compleasm
-```
-
 Directory for the data
 ```bash
 mkdir /lustre/isaac24/proj/UTK0505/saryal4/test4
