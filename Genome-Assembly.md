@@ -104,7 +104,7 @@ nano hi-c_reads.qsh
 #SBATCH -A ISAAC-UTK0505
 #SBATCH --partition=campus
 #SBATCH --qos=campus
-#SBATCH --time=02:00:00
+#SBATCH --time=04:00:00
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=saryal4@vols.utk.edu
 
