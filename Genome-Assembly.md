@@ -49,7 +49,7 @@ nano hifi_reads.qsh
 #SBATCH -A ISAAC-UTK0505
 #SBATCH --partition=short
 #SBATCH --qos=short
-#SBATCH --time=04:00:00
+#SBATCH --time=02:00:00
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=saryal4@vols.utk.edu
 
@@ -88,21 +88,22 @@ mv SRR13103091.fastq.gz Pal_Lab_Ix_scap_low_HiFi91.fq.gz
 Question from Previous Step "How to know how much time requires"
 
 
-# Hi-Creads from Gulia-Nuss Ixodes scapularis MGN assembly
+# Hi-C_reads from Gulia-Nuss Ixodes scapularis MGN assembly
 
 ```bash
 cd /lustre/isaac24/proj/UTK0505/saryal4/test4/ncbi_data
 mkdir Hi-C_reads
 
 nano hi-c_reads.qsh
-
+```
+```bash
 #!/bin/bash
 #SBATCH --job-name hi-c_reads
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=10
 #SBATCH -A ISAAC-UTK0505
-#SBATCH --partition=short
-#SBATCH --qos=short
+#SBATCH --partition=campus
+#SBATCH --qos=campus
 #SBATCH --time=02:00:00
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=saryal4@vols.utk.edu
