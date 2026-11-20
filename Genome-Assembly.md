@@ -28,7 +28,7 @@ cd hifi_reads
 nano hifi_reads.qsh
 
 #!/bin/bash
-#SBATCH --job-name fastplong
+#SBATCH --job-name hifi_reads
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=10
 #SBATCH -A ISAAC-UTK0505
@@ -82,7 +82,7 @@ mkdir Hi-C_reads
 nano hi-c_reads.qsh
 
 #!/bin/bash
-#SBATCH --job-name fastplong
+#SBATCH --job-name hi-c_reads
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=10
 #SBATCH -A ISAAC-UTK0505
