@@ -25,5 +25,47 @@ ln -s ../ncbi_data/hi-c_reads/*.fq.gz
 Trimming the short reads
 
 ```bash
+#!/bin/bash
+#SBATCH --job-name=fastp
+#SBATCH --nodes=1
+#SBATCH --ntasks=16
+#SBATCH --mem=32G
+#SBATCH -A ACF-UTK0011
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH -o outfiles/%x_%A_%a.out
+#SBATCH -e outfiles/%x_%A_%a.err
+#SBATCH --time=3:00:00
 
+# activate conda environment
+eval "$(conda shell.bash hook)"
+conda activate fastp
+
+# Read 1 and 2
+READ_1=Isc_GN_Hi-C_Chicago_1.fq.gz
+READ_2=$(basename $READ_1 | sed 's/_R1.fastq.gz/_R2.fastq.gz/')
+PREFIX=$(basename $READ_1 | sed 's/_R1.fastq.gz//')
+
+# designate trimmed reads files
+TRIMMED_READ_1=$(basename $READ_1 | sed 's/_R1.fastq.gz/_trimmed_R1.fastq.gz/')
+TRIMMED_READ_2=$(basename $READ_2 | sed 's/_R2.fastq.gz/_trimmed_R2.fastq.gz/')
+
+# designate unpaired read file names
+UNPAIRED_READ_1=$(basename $READ_1 | sed 's/_R1.fastq.gz/_unpaired_R1.fastq.gz/')
+UNPAIRED_READ_2=$(basename $READ_2 | sed 's/_R2.fastq.gz/_unpaired_R2.fastq.gz/')
+
+# Echo in- and outfiles in the outfiles
+echo "Read 1: $READ_1"
+echo "Read 2: $READ_2"
+echo "Trimmed Read 1: $TRIMMED_READ_1"
+echo "Trimmed Read 2: $TRIMMED_READ_2"
+
+# Run fastp
+fastp -i ${READ_1} -o ${TRIMMED_READ_1} \
+        -I ${READ_2} -O ${TRIMMED_READ_2} \
+        --detect_adapter_for_pe \
+        --trim_poly_g \
+        --thread 16 \
+        --json ${PREFIX}.json \
+        --html ${PREFIX}.html
 ```
