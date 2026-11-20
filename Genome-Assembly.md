@@ -12,7 +12,11 @@ conda create -n compleasm compleasm
 Downloading the Required DATA
 ```bash
 conda install sra-tools
+```
 
+Hi-Fi Reads from Pal lab
+
+```bash
 mkdir HiFi_reads
 
 # Pal-lab Genome (GCF_016920785.2)
@@ -41,7 +45,11 @@ mv SRX9548590.fastq.gz Pal_Lab_Ix_scap_uli_HiFi90.fq.gz
 mv SRX9548591.fastq.gz Pal_Lab_Ix_scap_uli_HiFi90.fq.gz
 mv SRX9548588.fastq.gz Pal_Lab_Ix_scap_low_HiFi88.fq.gz
 mv SRX9548587.fastq.gz Pal_Lab_Ix_scap_low_HiFi87.fq.gz
+```
 
+Hi-Creads from Gulia-Nuss Ixodes scapularis MGN assembly
+
+```bash
 mkdir Hi-C_reads
 
 #Ixodes scapularis Genome sequencing (SRR18358741) from IscGN genome (GCA_031841145.2) 
@@ -57,7 +65,9 @@ rm -rf SRR18358741
 
 # Rename read files to have meaningful names
 mv SRR18358741.fastq.gz Isc_GN_Hi-C_Chicago_PE.fq.gz
-
+```
+Other Reads from Pal lab
+```bash
 mkdir Other_reads
 
 #Illumina NovaSeq from pal lab
@@ -98,10 +108,38 @@ rm -rf SRX9548585
 
 # Rename read files to have meaningful names
 mv SRX9548585.fastq.gz Pal_Lab_Ix_scap_IsoSeq_HiFi.fq.gz
+```
 
+Refrence Assembly
 
+Pal-lab reference genome
+```bash
+#Pal-Assembly
+prefetch GCF_016920785.2
+fasterq-dump GCF_016920785.2
 
+# Compress
+pigz *.fastq 
 
+# Clean up the large temporary directories left behind
+rm -rf GCF_016920785.2
 
+# Rename read files to have meaningful names
+mv GCF_016920785.2.fastq.gz Pal-lab_reference_genome.fq.gz
+```
 
+Gulia-Nuss Ixodes scapularis MGN assembly
+```bash
+#Isc-GN-Assembly
+prefetch GCA_031841145.2
+fasterq-dump GCA_031841145.2
+
+# Compress
+pigz *.fastq 
+
+# Clean up the large temporary directories left behind
+rm -rf GCA_031841145.2
+
+# Rename read files to have meaningful names
+mv GCA_031841145.2.fastq.gz Isc-GN-Assembly.fq.gz
 ```
