@@ -9,15 +9,38 @@ conda create -n assembly fastp fastplong hifiasm oatk samtools gfatools bbmap
 conda create -n compleasm compleasm
 ```
 
-Downloading the Required DATA
+Directory for the data
 ```bash
-conda install sra-tools
+mkdir /lustre/isaac24/proj/UTK0505/saryal4/test4
+
+conda create -c bioconda -n sra sra-tools
+conda activate sra
+
+mkdir ncbi_data
+cd ncbi_data
 ```
 
-Hi-Fi Reads from Pal lab
 
+Hi-Fi Reads from Pal lab
 ```bash
-mkdir HiFi_reads
+mkdir hifi_reads
+cd hifi_reads
+nano hifi_reads.qsh
+
+#!/bin/bash
+#SBATCH --job-name fastplong
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=10
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=02:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=saryal4@vols.utk.edu
+
+# Activate the conda environment
+eval "$(conda shell.bash hook)"
+conda activate sra
 
 # Pal-lab Genome (GCF_016920785.2)
 # HiFi sequencing of Ixodes Scapularis Ultra low Input (SRX9548590 and SRX9548591)
@@ -45,7 +68,9 @@ mv SRX9548590.fastq.gz Pal_Lab_Ix_scap_uli_HiFi90.fq.gz
 mv SRX9548591.fastq.gz Pal_Lab_Ix_scap_uli_HiFi90.fq.gz
 mv SRX9548588.fastq.gz Pal_Lab_Ix_scap_low_HiFi88.fq.gz
 mv SRX9548587.fastq.gz Pal_Lab_Ix_scap_low_HiFi87.fq.gz
+
 ```
+
 
 Hi-Creads from Gulia-Nuss Ixodes scapularis MGN assembly
 
