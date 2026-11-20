@@ -1,4 +1,4 @@
-## Data Download
+# Data Download
 
 Conda Environment
 ```bash
@@ -19,8 +19,7 @@ mkdir ncbi_data
 cd ncbi_data
 ```
 
-
-# Hi-Fi Reads from Pal lab
+## Hi-Fi Reads from Pal lab
 ```bash
 mkdir hifi_reads
 cd hifi_reads
@@ -88,7 +87,7 @@ mv SRR13103091.fastq.gz Pal_Lab_Ix_scap_low_HiFi91.fq.gz
 Question from Previous Step "How to know how much time requires"
 
 
-# Hi-C_reads from Gulia-Nuss Ixodes scapularis MGN assembly
+## Hi-C_reads from Gulia-Nuss Ixodes scapularis MGN assembly
 
 ```bash
 cd /lustre/isaac24/proj/UTK0505/saryal4/test4/ncbi_data
@@ -128,7 +127,7 @@ mv SRR18358741_1.fastq.gz Isc_GN_Hi-C_Chicago_1.fq.gz
 mv SRR18358741_2.fastq.gz Isc_GN_Hi-C_Chicago_2.fq.gz
 ```
 
-# Other Reads from Pal lab
+## Other Reads from Pal lab
 ```bash
 mkdir other_reads
 nano other_reads
@@ -190,7 +189,7 @@ rm -rf SRR13103094
 mv SRR13103094.fastq.gz Pal_Lab_Ix_scap_IsoSeq_HiFi.fq.gz
 ```
 
-# Reference Assembly
+## Reference Assembly
 
 Pal-lab reference genome
 ```bash
