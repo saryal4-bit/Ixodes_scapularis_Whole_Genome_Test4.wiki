@@ -26,17 +26,17 @@ mkdir hifi_reads
 cd hifi_reads
 
 #Checking all SRAs are working
-srapath SRX9548590
-sra-stat --quick SRX9548590
+srapath SRR13103088
+sra-stat --quick SRR13103088
 
-srapath SRX9548591
-sra-stat --quick SRX9548591
+srapath SRR13103090
+sra-stat --quick SRR13103089
 
-srapath SRX9548587
-sra-stat --quick SRX9548587
+srapath SRR13103090
+sra-stat --quick SRR13103090
 
-srapath SRX9548588
-sra-stat --quick SRX9548588
+srapath SRR13103091
+sra-stat --quick SRR13103091
 ```
 
 ```bash
