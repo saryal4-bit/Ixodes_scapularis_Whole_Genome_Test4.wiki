@@ -59,7 +59,7 @@ echo "Read 2: $READ_2"
 echo "Trimmed Read 1: $TRIMMED_READ_1"
 echo "Trimmed Read 2: $TRIMMED_READ_2"
 
-fastp -i ${READ_1} -o ${TRIMMED_READ_1} \
+fastp -i ${READ_1} -O ${TRIMMED_READ_1} \
       -I ${READ_2} -O ${TRIMMED_READ_2} \
       --unpaired1 ${UNPAIRED_READ_1} \
       --unpaired2 ${UNPAIRED_READ_2} \
