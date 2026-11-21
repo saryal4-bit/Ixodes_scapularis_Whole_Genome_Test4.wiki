@@ -27,6 +27,11 @@ ln -s ../../ncbi_data/hi-c_reads/*.fq.gz .
 Trimming the short reads
 
 ```bash
+mkdir /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/trimmed_reads
+cd /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/trimmed_reads
+mkdir trimmed_short_reads
+cd trimmed_short_reads
+
 #for sphinx
 nano trim_short.sh
 
@@ -66,6 +71,14 @@ fastp -i ${READ_1} -o ${TRIMMED_READ_1} \
 ```
 
 Trimming Long Reads
+
+```bash
+mkdir /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/trimmed_reads/trimmed_long_reads
+cd trimmed_long_reads
+
+nano trim_long.sh
+
+```
 
 ```bash
 eval "$(conda shell.bash hook)"
