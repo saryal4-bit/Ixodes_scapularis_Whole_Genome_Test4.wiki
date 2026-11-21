@@ -45,14 +45,14 @@ conda activate assembly
 
 PREFIX=Isc_GN_Hi-C_Chicago
 
-READ_1=${PREFIX}_1.fq.gz
-READ_2=${PREFIX}_2.fq.gz
+READ_1= /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/raw_data/${PREFIX}_1.fq.gz
+READ_2= /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/raw_data/${PREFIX}_2.fq.gz
 
-TRIMMED_READ_1=trimmed_reads/${PREFIX}_1_trimmed.fq.gz
-TRIMMED_READ_2=trimmed_reads/${PREFIX}_2_trimmed.fq.gz
+TRIMMED_READ_1=${PREFIX}_1_trimmed.fq.gz
+TRIMMED_READ_2=${PREFIX}_2_trimmed.fq.gz
 
-UNPAIRED_READ_1=trimmed_reads/${PREFIX}_1_unpaired.fq.gz
-UNPAIRED_READ_2=trimmed_reads/${PREFIX}_2_unpaired.fq.gz
+UNPAIRED_READ_1=${PREFIX}_1_unpaired.fq.gz
+UNPAIRED_READ_2=${PREFIX}_2_unpaired.fq.gz
 
 echo "Read 1: $READ_1"
 echo "Read 2: $READ_2"
