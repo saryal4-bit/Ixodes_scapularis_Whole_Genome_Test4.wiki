@@ -120,3 +120,11 @@ fastplong \
 
 bgzip $TRIMMED_FASTQ
 ```
+
+# 2. Assembly without Hi-C
+
+# 3. Assembly with Hi-C
+
+# 4. Assembly QC
+
+# 5. Organelle Assembly (oatk)
