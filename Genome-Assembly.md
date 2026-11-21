@@ -40,13 +40,15 @@ screen -S trim_short_reads
 
 ```
 ```bash
+set -eu
 eval "$(conda shell.bash hook)"
 conda activate assembly
 
 PREFIX=Isc_GN_Hi-C_Chicago
+RAW=/lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/raw_data
 
-READ_1= /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/raw_data/${PREFIX}_1.fq.gz
-READ_2= /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/raw_data/${PREFIX}_2.fq.gz
+READ_1=${RAW}/${PREFIX}_1.fq.gz
+READ_2=${RAW}/${PREFIX}_2.fq.gz
 
 TRIMMED_READ_1=${PREFIX}_1_trimmed.fq.gz
 TRIMMED_READ_2=${PREFIX}_2_trimmed.fq.gz
@@ -54,12 +56,15 @@ TRIMMED_READ_2=${PREFIX}_2_trimmed.fq.gz
 UNPAIRED_READ_1=${PREFIX}_1_unpaired.fq.gz
 UNPAIRED_READ_2=${PREFIX}_2_unpaired.fq.gz
 
+# stop early if the inputs aren't there
+ls -lh "$READ_1" "$READ_2"
+
 echo "Read 1: $READ_1"
 echo "Read 2: $READ_2"
 echo "Trimmed Read 1: $TRIMMED_READ_1"
 echo "Trimmed Read 2: $TRIMMED_READ_2"
 
-fastp -i ${READ_1} -O ${TRIMMED_READ_1} \
+fastp -i ${READ_1} -o ${TRIMMED_READ_1} \
       -I ${READ_2} -O ${TRIMMED_READ_2} \
       --unpaired1 ${UNPAIRED_READ_1} \
       --unpaired2 ${UNPAIRED_READ_2} \
