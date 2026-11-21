@@ -72,8 +72,6 @@ eval "$(conda shell.bash hook)"
 conda activate fastplong
 module load samtools
 
-cd /lustre/isaac24/proj/UTK0505/saryal4/test4/ncbi_data/hifi_reads
-
 for FASTQ in /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/raw_data/Pal_Lab_Ix_scap_low_HiFi90.fq.gz \
              /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/raw_data/Pal_Lab_Ix_scap_low_HiFi91.fq.gz \
              /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/raw_data/Pal_Lab_Ix_scap_uli_HiFi88.fq.gz \
