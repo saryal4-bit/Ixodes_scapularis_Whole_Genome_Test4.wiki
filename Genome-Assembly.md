@@ -42,11 +42,11 @@ nano trim_short.qsh
 #SBATCH --ntasks=16
 #SBATCH --mem=32G
 #SBATCH -A ACF-UTK0011
-#SBATCH --partition=short
-#SBATCH --qos=short
+#SBATCH --partition=campus
+#SBATCH --qos=campus
 #SBATCH -o outfiles/%x_%A_%a.out
 #SBATCH -e outfiles/%x_%A_%a.err
-#SBATCH --time=3:00:00
+#SBATCH --time=6:00:00
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=saryal4@vols.utk.edu
 
