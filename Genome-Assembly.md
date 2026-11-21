@@ -11,19 +11,20 @@ Directory
 ```bash
 mkdir /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly
 cd assembly
-
+mkdir raw_data
+cd raw_data/
 ```
 # 1. Read Trimming
 Linking the Hifi reads
 ```bash
 #Hifi Reads
-ln -s ../ncbi_data/hifi_reads/*.fq.gz
+ln -s ../../ncbi_data/hifi_reads/*.fq.gz .
 
 #Hi-C reads
-ln -s ../ncbi_data/hi-c_reads/*.fq.gz
+ln -s ../../ncbi_data/hi-c_reads/*.fq.gz .
 ```
-Trimming the short reads
 
+Trimming the short reads
 ```bash
 #!/bin/bash
 #SBATCH --job-name=fastp
