@@ -52,7 +52,7 @@ nano trim_short.qsh
 
 # activate conda environment
 eval "$(conda shell.bash hook)"
-conda activate fastp
+conda activate assembly
 
 # Read 1 and 2
 READ_1=Isc_GN_Hi-C_Chicago_1.fq.gz
