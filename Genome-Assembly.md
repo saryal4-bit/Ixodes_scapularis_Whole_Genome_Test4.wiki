@@ -66,41 +66,41 @@ fastp -i ${READ_1} -o ${TRIMMED_READ_1} \
 ```
 
 Trimming Long Reads
-```bash
-#!/bin/bash
-#SBATCH --job-name=fastplong
-#SBATCH --nodes=1
-#SBATCH --ntasks=16
-#SBATCH --mem=60G
-#SBATCH -A ACF-UTK0011
-#SBATCH --partition=short
-#SBATCH --qos=short
-#SBATCH --time=3:00:00
-#SBATCH -o outfiles/%x_%A.out
-#SBATCH -e outfiles/%x_%A.err
-#SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=saryal4@vols.utk.edu
 
+```bash
 eval "$(conda shell.bash hook)"
 conda activate fastplong
 module load samtools
 
-# Define variables
-FASTQ=dd_as111_100X.fastq.gz
-TRIMMED_FASTQ=$(basename $FASTQ | sed 's/.fastq.gz/.trimmed.fastq/')
-FAILED_FASTQ=$(basename $FASTQ | sed 's/.fastq.gz/.FAILED.fastq/')
-PREFIX=$(basename $FASTQ | sed 's/.fastq.gz//')
+cd /lustre/isaac24/proj/UTK0505/saryal4/test4/ncbi_data/hifi_reads
 
-# Run fastplong
-fastplong \
-        --in $FASTQ \
-        --out $TRIMMED_FASTQ \
-        --disable_quality_filtering \
-        --thread 16 \
-        --json ${PREFIX}.fastplong-report.json \
-        --html ${PREFIX}.fastplong-report.html
+for FASTQ in /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/raw_data/Pal_Lab_Ix_scap_low_HiFi90.fq.gz \
+             /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/raw_data/Pal_Lab_Ix_scap_low_HiFi91.fq.gz \
+             /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/raw_data/Pal_Lab_Ix_scap_uli_HiFi88.fq.gz \
+             /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/raw_data/Pal_Lab_Ix_scap_uli_HiFi89.fq.gz; do
 
-bgzip $TRIMMED_FASTQ
+  # Define variables
+  PREFIX=$(basename $FASTQ .fq.gz)
+  TRIMMED_FASTQ=${PREFIX}.trimmed.fq
+  FAILED_FASTQ=${PREFIX}.FAILED.fq
+
+  echo "Input: $FASTQ"
+  echo "Trimmed: $TRIMMED_FASTQ"
+
+  # Run fastplong
+  fastplong \
+          --in $FASTQ \
+          --out $TRIMMED_FASTQ \
+          --failed_out $FAILED_FASTQ \
+          --disable_quality_filtering \
+          --thread 16 \
+          --json ${PREFIX}.fastplong-report.json \
+          --html ${PREFIX}.fastplong-report.html
+
+  # Compress (produces .trimmed.fq.gz and .FAILED.fq.gz)
+  bgzip $TRIMMED_FASTQ
+  bgzip $FAILED_FASTQ
+done
 ```
 
 # 2. Assembly without Hi-C
