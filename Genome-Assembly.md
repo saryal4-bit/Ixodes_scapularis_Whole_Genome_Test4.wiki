@@ -2,10 +2,10 @@
 
 Conda Environment
 ```bash
-conda create -n assembly fastp fastplong hifiasm oatk samtools gfatools bbmap
+conda create -n assembly -c bioconda fastp fastplong hifiasm oatk samtools gfatools bbmap
 
 # Environment for compleasm because it clashes with oatk.
-conda create -n compleasm compleasm
+conda create -n compleasm -c bioconda compleasm
 ```
 Directory
 ```bash
