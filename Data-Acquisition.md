@@ -141,7 +141,7 @@ eval "$(conda shell.bash hook)"
 conda activate sra
 
 #Illumina NovaSeq from pal lab
-prefetch SRR13103093
+prefetch SRR13103093 --max-size 100G
 fasterq-dump SRR13103093
 
 # Compress
