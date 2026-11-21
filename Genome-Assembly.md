@@ -25,6 +25,16 @@ ln -s ../../ncbi_data/hi-c_reads/*.fq.gz .
 ```
 
 Trimming the short reads
+
+```bash
+#for sphinx
+nano trim_short.sh
+
+screen -S trim_short_reads
+
+#for slurm
+nano trim_short.qsh
+```
 ```bash
 #!/bin/bash
 #SBATCH --job-name=fastp
