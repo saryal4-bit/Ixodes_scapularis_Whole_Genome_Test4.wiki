@@ -32,24 +32,9 @@ nano trim_short.sh
 
 screen -S trim_short_reads
 
-#for slurm
-nano trim_short.qsh
+
 ```
 ```bash
-#!/bin/bash
-#SBATCH --job-name=fastp
-#SBATCH --nodes=1
-#SBATCH --ntasks=16
-#SBATCH --mem=32G
-#SBATCH -A ACF-UTK0011
-#SBATCH --partition=campus
-#SBATCH --qos=campus
-#SBATCH -o outfiles/%x_%A_%a.out
-#SBATCH -e outfiles/%x_%A_%a.err
-#SBATCH --time=6:00:00
-#SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=saryal4@vols.utk.edu
-
 eval "$(conda shell.bash hook)"
 conda activate assembly
 
@@ -58,11 +43,11 @@ PREFIX=Isc_GN_Hi-C_Chicago
 READ_1=${PREFIX}_1.fq.gz
 READ_2=${PREFIX}_2.fq.gz
 
-TRIMMED_READ_1=${PREFIX}_trimmed_1.fq.gz
-TRIMMED_READ_2=${PREFIX}_trimmed_2.fq.gz
+TRIMMED_READ_1=trimmed_reads/${PREFIX}_1_trimmed.fq.gz
+TRIMMED_READ_2=trimmed_reads/${PREFIX}_2_trimmed.fq.gz
 
-UNPAIRED_READ_1=${PREFIX}_unpaired_1.fq.gz
-UNPAIRED_READ_2=${PREFIX}_unpaired_2.fq.gz
+UNPAIRED_READ_1=trimmed_reads/${PREFIX}_1_unpaired.fq.gz
+UNPAIRED_READ_2=trimmed_reads/${PREFIX}_2_unpaired.fq.gz
 
 echo "Read 1: $READ_1"
 echo "Read 2: $READ_2"
