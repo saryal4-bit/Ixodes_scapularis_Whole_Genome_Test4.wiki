@@ -50,37 +50,34 @@ nano trim_short.qsh
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=saryal4@vols.utk.edu
 
-# activate conda environment
 eval "$(conda shell.bash hook)"
 conda activate assembly
 
-# Read 1 and 2
-READ_1=Isc_GN_Hi-C_Chicago_1.fq.gz
-READ_2=$(basename $READ_1 | sed 's/_R1.fastq.gz/_R2.fastq.gz/')
-PREFIX=$(basename $READ_1 | sed 's/_R1.fastq.gz//')
+PREFIX=Isc_GN_Hi-C_Chicago
 
-# designate trimmed reads files
-TRIMMED_READ_1=$(basename $READ_1 | sed 's/_R1.fastq.gz/_trimmed_R1.fastq.gz/')
-TRIMMED_READ_2=$(basename $READ_2 | sed 's/_R2.fastq.gz/_trimmed_R2.fastq.gz/')
+READ_1=${PREFIX}_1.fq.gz
+READ_2=${PREFIX}_2.fq.gz
 
-# designate unpaired read file names
-UNPAIRED_READ_1=$(basename $READ_1 | sed 's/_R1.fastq.gz/_unpaired_R1.fastq.gz/')
-UNPAIRED_READ_2=$(basename $READ_2 | sed 's/_R2.fastq.gz/_unpaired_R2.fastq.gz/')
+TRIMMED_READ_1=${PREFIX}_trimmed_1.fq.gz
+TRIMMED_READ_2=${PREFIX}_trimmed_2.fq.gz
 
-# Echo in- and outfiles in the outfiles
+UNPAIRED_READ_1=${PREFIX}_unpaired_1.fq.gz
+UNPAIRED_READ_2=${PREFIX}_unpaired_2.fq.gz
+
 echo "Read 1: $READ_1"
 echo "Read 2: $READ_2"
 echo "Trimmed Read 1: $TRIMMED_READ_1"
 echo "Trimmed Read 2: $TRIMMED_READ_2"
 
-# Run fastp
 fastp -i ${READ_1} -o ${TRIMMED_READ_1} \
-        -I ${READ_2} -O ${TRIMMED_READ_2} \
-        --detect_adapter_for_pe \
-        --trim_poly_g \
-        --thread 16 \
-        --json ${PREFIX}.json \
-        --html ${PREFIX}.html
+      -I ${READ_2} -O ${TRIMMED_READ_2} \
+      --unpaired1 ${UNPAIRED_READ_1} \
+      --unpaired2 ${UNPAIRED_READ_2} \
+      --detect_adapter_for_pe \
+      --trim_poly_g \
+      --thread 16 \
+      --json ${PREFIX}.json \
+      --html ${PREFIX}.html
 ```
 
 Trimming Long Reads
