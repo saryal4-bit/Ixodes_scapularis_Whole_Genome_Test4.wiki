@@ -153,7 +153,8 @@ nano hifiasm.qsh
 #SBATCH --time=48:00:00
 #SBATCH -o outfiles/%x_%A.out
 #SBATCH -e outfiles/%x_%A.err
-
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=saryal4@vols.utk.edu
 set -eu
 eval "$(conda shell.bash hook)"
 conda activate assembly
