@@ -36,11 +36,8 @@ cd trimmed_short_reads
 nano trim_short.sh
 
 screen -S trim_short_reads
-
-
 ```
 ```bash
-set -eu
 eval "$(conda shell.bash hook)"
 conda activate assembly
 
@@ -73,6 +70,10 @@ fastp -i ${READ_1} -o ${TRIMMED_READ_1} \
       --thread 16 \
       --json ${PREFIX}.json \
       --html ${PREFIX}.html
+```
+Multiqc
+```bash
+multiqc . -n short_reads_mutliqc
 ```
 
 Trimming Long Reads
@@ -118,6 +119,11 @@ for FASTQ in /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/raw_data/Pal_La
   bgzip $FAILED_FASTQ
 done
 ```
+Multiqc
+```bash
+multiqc . -n short_reads_mutliqc
+```
+
 
 # 2. Assembly without Hi-C
 
