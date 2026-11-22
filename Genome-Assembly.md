@@ -131,14 +131,14 @@ multiqc . -n long_reads_mutliqc
 
 ## Using Slurm
 ```bash
-mkdir hifiasm_slurm
-cd hifiasm_slurm/
+mkdir hifiasm_hic_slurm
+cd hifiasm_hic_slurm/
 conda activate assembly
 
 ln -s ../trimmed_reads/trimmed_long_reads/*trimmed.fq.gz .
 ln -s ../trimmed_reads/trimmed_short_reads/*trimmed.fq.gz .
 
-nano hifiasm.qsh
+nano run_hifiasm_hic.qsh
 ```
 
 ```bash
@@ -180,14 +180,14 @@ hifiasm \
 ## Using sphinx
 
 ```bash
-mkdir hifiasm_sphinx
-cd hifiasm_sphinx/
+mkdir hifiasm_hic_sphinx
+cd hifiasm_hic_sphinx/
 conda activate assembly
 
 ln -s ../trimmed_reads/trimmed_long_reads/*trimmed.fq.gz .
 ln -s ../trimmed_reads/trimmed_short_reads/*trimmed.fq.gz .
 
-nano hifiasm.sh
+nano run_hifiasm_hic.sh
 ```
 
 ```bash
