@@ -203,7 +203,7 @@ PREFIX=Isc_HiC
 
 hifiasm \
         -o $PREFIX \
-        -t $SLURM_CPUS_PER_TASK \
+        -t 40 \
         --n-hap 2 \
         --n-weight 10 \
         --f-perturb 0.25 \
