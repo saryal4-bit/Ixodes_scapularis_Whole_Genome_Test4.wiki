@@ -129,6 +129,55 @@ multiqc . -n long_reads_mutliqc
 
 # 3. Assembly with Hi-C
 
+## Using Slurm
+```bash
+mkdir hifiasm_slurm
+cd hifiasm_slurm/
+conda activate assembly
+
+ln -s ../trimmed_reads/trimmed_long_reads/*trimmed.fq.gz .
+ln -s ../trimmed_reads/trimmed_short_reads/*trimmed.fq.gz .
+
+nano hifiasm.qsh
+```
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=hifiasm_HiC
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=40
+#SBATCH --mem=300G
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=long-bigmem
+#SBATCH --qos=long-bigmem
+#SBATCH --time=48:00:00
+#SBATCH -o outfiles/%x_%A.out
+#SBATCH -e outfiles/%x_%A.err
+
+set -eu
+eval "$(conda shell.bash hook)"
+conda activate assembly
+
+HIFI_READS="Pal_Lab_Ix_scap_low_HiFi90.trimmed.fq.gz Pal_Lab_Ix_scap_low_HiFi91.trimmed.fq.gz Pal_Lab_Ix_scap_uli_HiFi88.trimmed.fq.gz Pal_Lab_Ix_scap_uli_HiFi89.trimmed.fq.gz"
+HIC_R1=Isc_GN_Hi-C_Chicago_1_trimmed.fq.gz
+HIC_R2=Isc_GN_Hi-C_Chicago_2_trimmed.fq.gz
+PREFIX=Isc_HiC
+
+hifiasm \
+        -o $PREFIX \
+        -t $SLURM_CPUS_PER_TASK \
+        --n-hap 2 \
+        --n-weight 10 \
+        --f-perturb 0.25 \
+        --n-perturb 100000 \
+        --h1 $HIC_R1 \
+        --h2 $HIC_R2 \
+        $HIFI_READS \
+        >& ${PREFIX}_hgsize2.1g_nhap2_nweight10_fperturb0.25_nperturb100000.log
+```
+
+## Using sphinx
+
 # 4. Assembly QC
 
 # 5. Organelle Assembly (oatk)
