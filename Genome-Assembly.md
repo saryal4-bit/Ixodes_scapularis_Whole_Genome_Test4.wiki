@@ -121,7 +121,7 @@ done
 ```
 Multiqc
 ```bash
-multiqc . -n short_reads_mutliqc
+multiqc . -n long_reads_mutliqc
 ```
 
 
