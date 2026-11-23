@@ -190,19 +190,20 @@ mv SRR13103094.fastq.gz Pal_Lab_Ix_scap_IsoSeq_HiFi.fq.gz
 
 Making conda Environment to download the genome for reference. 
 ```bash
-mkdir reference
 conda create -n cli -c conda-forge ncbi-datasets-cli -y
 conda activate cli
 ```
 
 Pal-lab reference genome assembly
 ```bash
+mkdir pal-lab-assembly
 datasets download genome accession GCF_016920785.2 --include genome,gff3 --filename Pal-lab.zip
 unzip Pal-lab.zip
 ```
 
 Gulia-Nuss Ixodes scapularis MGN assembly
 ```bash
+mkdir Isc-GN-assembly
 datasets download genome accession GCA_031841145.2 --include genome,gff3 --filename Isc-GN-Assembly.zip
 unzip Isc-GN-Assembly.zip
 
