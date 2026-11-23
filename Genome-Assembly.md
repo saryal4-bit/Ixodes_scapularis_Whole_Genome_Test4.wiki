@@ -1,13 +1,13 @@
 # Preparation
 
-Conda Environment
+Conda Environment for genome assembly.
 ```bash
 conda create -n assembly -c bioconda fastp fastplong hifiasm oatk samtools gfatools bbmap
 
-# Environment for compleasm because it clashes with oatk.
+Environment for compleasm because it clashes with oatk.
 conda create -n compleasm -c bioconda compleasm
 ```
-Directory
+Directory for all the data for assembly data and analysis
 ```bash
 mkdir /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly
 cd assembly
@@ -24,7 +24,7 @@ ln -s ../../ncbi_data/hifi_reads/*.fq.gz .
 ln -s ../../ncbi_data/hi-c_reads/*.fq.gz .
 ```
 
-Trimming the short reads
+Trimming the short reads using fastp.
 
 ```bash
 mkdir /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/trimmed_reads
@@ -37,6 +37,7 @@ nano trim_short.sh
 
 screen -S trim_short_reads
 ```
+Bash file to run the short reads trimming. 
 ```bash
 eval "$(conda shell.bash hook)"
 conda activate assembly
@@ -71,12 +72,12 @@ fastp -i ${READ_1} -o ${TRIMMED_READ_1} \
       --json ${PREFIX}.json \
       --html ${PREFIX}.html
 ```
-Multiqc
+Doing multiqc to check the quality of reads after trimming. 
 ```bash
 multiqc . -n short_reads_mutliqc
 ```
 
-Trimming Long Reads
+Trimming Long Reads using fastplong
 
 ```bash
 mkdir /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/trimmed_reads/trimmed_long_reads
@@ -85,6 +86,7 @@ cd trimmed_long_reads
 nano trim_long.sh
 
 ```
+Bash file to run the long read trimming.
 
 ```bash
 eval "$(conda shell.bash hook)"
@@ -119,16 +121,16 @@ for FASTQ in /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/raw_data/Pal_La
   bgzip $FAILED_FASTQ
 done
 ```
-Multiqc
+Doing multiqc to check the quality of reads after trimming. 
 ```bash
 multiqc . -n long_reads_mutliqc
 ```
-
 
 # 2. Assembly without Hi-C
 
 # 3. Assembly with Hi-C
 
+Directory Setup and linking the trimmed reads
 ## Using Slurm
 ```bash
 mkdir hifiasm_hic_slurm
@@ -140,7 +142,7 @@ ln -s ../trimmed_reads/trimmed_short_reads/*trimmed.fq.gz .
 
 nano run_hifiasm_hic.qsh
 ```
-
+Slurm file to run the hifiasm with Hi-C using long reads and Hi-C reads. 
 ```bash
 #!/bin/bash
 #SBATCH --job-name=hifiasm_HiC
@@ -178,7 +180,7 @@ hifiasm \
 ```
 
 ## Using sphinx
-
+Directory Setup and linking the trimmed reads
 ```bash
 mkdir hifiasm_hic_sphinx
 cd hifiasm_hic_sphinx/
@@ -189,7 +191,7 @@ ln -s ../trimmed_reads/trimmed_short_reads/*trimmed.fq.gz .
 
 nano run_hifiasm_hic.sh
 ```
-
+Bash file to run the hifiasm with Hi-C using long reads and Hi-C reads. 
 ```bash
 
 set -eu
