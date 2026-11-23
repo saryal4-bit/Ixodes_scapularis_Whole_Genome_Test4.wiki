@@ -4,7 +4,7 @@ Conda Environment for genome assembly.
 ```bash
 conda create -n assembly -c bioconda fastp fastplong hifiasm oatk samtools gfatools bbmap
 
-Environment for compleasm because it clashes with oatk.
+#Environment for compleasm because it clashes with oatk.
 conda create -n compleasm -c bioconda compleasm
 ```
 Directory for all the data for assembly data and analysis
