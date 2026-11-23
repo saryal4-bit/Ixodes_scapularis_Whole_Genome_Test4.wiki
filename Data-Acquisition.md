@@ -11,11 +11,15 @@ cd ncbi_data
 ```
 
 ## Hi-Fi Reads from Pal lab
+Making directories for HiFi reads.
 ```bash
 mkdir hifi_reads
 cd hifi_reads
+```
 
-#Checking all SRAs are working
+Checking all SRAs are working before starting download.
+
+```bash
 srapath SRR13103088
 sra-stat --quick SRR13103088
 
@@ -28,7 +32,7 @@ sra-stat --quick SRR13103090
 srapath SRR13103091
 sra-stat --quick SRR13103091
 ```
-
+Slurm file to download the HiFi reads from NCBI.
 ```bash
 nano hifi_reads.qsh
 
@@ -75,17 +79,18 @@ mv SRR13103090.fastq.gz Pal_Lab_Ix_scap_low_HiFi90.fq.gz
 mv SRR13103091.fastq.gz Pal_Lab_Ix_scap_low_HiFi91.fq.gz
 
 ```
-Question from Previous Step "How to know how much time requires"
 
 
 ## Hi-C_reads from Gulia-Nuss Ixodes scapularis MGN assembly
-
+Making directories for Hi-C reads.
 ```bash
 cd /lustre/isaac24/proj/UTK0505/saryal4/test4/ncbi_data
 mkdir Hi-C_reads
 
 nano hi-c_reads.qsh
 ```
+
+Slurm file to download the hi-c reads from NCBI
 ```bash
 #!/bin/bash
 #SBATCH --job-name hi-c_reads
@@ -119,11 +124,12 @@ mv SRR18358741_2.fastq.gz Isc_GN_Hi-C_Chicago_2.fq.gz
 ```
 
 ## Other Reads from Pal lab
+Making directories for other reads.
 ```bash
 mkdir other_reads
 nano other_reads.qsh
 ```
-
+Slurm file to download allother reads.
 ```
 #!/bin/bash
 #SBATCH --job-name other_reads
@@ -182,20 +188,21 @@ mv SRR13103094.fastq.gz Pal_Lab_Ix_scap_IsoSeq_HiFi.fq.gz
 
 ## Reference Assembly
 
-Pal-lab reference genome
+Making conda Environment to download the genome for reference. 
 ```bash
 mkdir reference
-conda install -c conda-forge -n cli ncbi-datasets-cli
+conda create -n cli -c conda-forge ncbi-datasets-cli -y
 conda activate cli
+```
 
-#Pal-Assembly
+Pal-lab reference genome assembly
+```bash
 datasets download genome accession GCF_016920785.2 --include genome,gff3 --filename Pal-lab.zip
 unzip Pal-lab.zip
 ```
 
 Gulia-Nuss Ixodes scapularis MGN assembly
 ```bash
-#Isc-GN-Assembly
 datasets download genome accession GCA_031841145.2 --include genome,gff3 --filename Isc-GN-Assembly.zip
 unzip Isc-GN-Assembly.zip
 
