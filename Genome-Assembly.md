@@ -217,5 +217,81 @@ hifiasm \
 ```
 
 # 4. Assembly QC
+new environment because compleasm and oatk clash.
+```bash
+conda create -n compleasm compleasm
+```
+Link your assembly!
+```bash
+```
+
+Run bbmap to check basic assembly statistics
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=bbmap_stats
+#SBATCH --nodes=1
+#SBATCH --ntasks=2
+#SBATCH --mem=8G
+#SBATCH -A ACF-UTK0011
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=00:30:00
+#SBATCH -o outfiles/%x_%A.out
+#SBATCH -e outfiles/%x_%A.err
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=zsmith10@vols.utk.edux
+
+eval "$(conda shell.bash hook)"
+conda activate bbmap
+
+for ASM in *p_ctg.fasta
+do
+        STATS=$(basename $ASM | sed 's/.fasta/.stats.txt/')
+
+        stats.sh \
+                -Xmx8g \
+                in=$ASM \
+                > $STATS
+done
+```
+
+Run compleasm to check BUSCO completeness.
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=compleasm
+#SBATCH --nodes=1
+#SBATCH --ntasks=12
+#SBATCH --mem=50G
+#SBATCH -A ACF-UTK0011
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=3:00:00
+#SBATCH -o outfiles/%x_%A.out
+#SBATCH -e outfiles/%x_%A.err
+
+eval "$(conda shell.bash hook)"
+conda activate compleasm
+
+ASM="dd_as111_assembly.hic.p_ctg.fasta"
+LINEAGE="sordariomycetes_odb12"
+OUTDIR=$(basename $ASM | sed 's/.fasta/.COMPLEASM/')
+
+echo "$ASM"
+echo "$OUTDIR"
+echo "$LINEAGE"
+
+
+# Run compleasm -- make sure you have version 0.2.8
+compleasm --version
+
+compleasm \
+        run \
+        -a $ASM \
+        -o $OUTDIR \
+        -t 12 \
+        -l $LINEAGE
+```
 
 # 5. Organelle Assembly (oatk)
