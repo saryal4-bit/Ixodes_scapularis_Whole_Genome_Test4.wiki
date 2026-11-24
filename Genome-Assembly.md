@@ -171,14 +171,10 @@ hifiasm \
         -o $PREFIX \
         -t 40 \
         --n-hap 2 \
-        --n-weight 10 \
-        --f-perturb 0.25 \
-        --n-perturb 100000 \
-        --h1 $HIC_R1 \
-        --h2 $HIC_R2 \
         $HIFI_READS \
-        >& ${PREFIX}_hgsize2.1g_nhap2_nweight10_fperturb0.25_nperturb100000.log
+        >& ${PREFIX}_nhap2.log
 ```
+
 Using Sphinx
 ```bash
 mkdir hifiasm_sphinx
