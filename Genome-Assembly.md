@@ -1053,6 +1053,44 @@ for ASM in ../hifiasm_hic_sphinx/*p_ctg.fasta; do
         -l $LINEAGE
 done
 ```
+Run compleasm to check BUSCO completeness with arachnida_odb10 (reference assembly used it)
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=compleasm
+#SBATCH --nodes=1
+#SBATCH --ntasks=12
+#SBATCH --mem=50G
+#SBATCH -A ACF-UTK0011
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=3:00:00
+#SBATCH -o outfiles/%x_%A.out
+#SBATCH -e outfiles/%x_%A.err
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=saryal4@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate compleasm
+
+LINEAGE="arachnida_odb10"
+
+compleasm --version
+
+for ASM in ../../hifiasm_hic_sphinx/*p_ctg.fasta; do
+    OUTDIR=$(basename $ASM | sed 's/.fasta/.COMPLEASM/')
+
+    echo "$ASM"
+    echo "$OUTDIR"
+    echo "$LINEAGE"
+
+    compleasm run \
+        -a $ASM \
+        -o $OUTDIR \
+        -t 12 \
+        -l $LINEAGE
+done
+```
 # 5. Results
 ## Assembly statistics (BBMap)
 
