@@ -843,7 +843,8 @@ Link your assembly!
 ```bash
 mkdir QC_hifiasm_hic_slurm
 cd QC_hifiasm_hic_slurm
-
+nano bbmap.qsh
+nano compleasm.qsh
 ```
 
 Run bbmap to check basic assembly statistics
@@ -916,6 +917,5 @@ for ASM in ../hifiasm_hic_slurm/*p_ctg.fasta; do
 done
 ```
 
-***
 
 # 5. Organelle Assembly (oatk)
