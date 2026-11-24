@@ -875,7 +875,7 @@ done
 
 Run compleasm to check BUSCO completeness.
 
-``bash
+```bash
 #!/bin/bash
 #SBATCH --job-name=compleasm
 #SBATCH --nodes=1
