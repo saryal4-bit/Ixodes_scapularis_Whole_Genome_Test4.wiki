@@ -1,7 +1,7 @@
 # 1. Mapping Hi-C Reads: Pairtools
 Conda Environment
 ```bash
-conda create -c bioconda -n scaffolding bwa-mem2 pairtools yahs samtools juicer=1.9.9
+conda create -c bioconda -n scaffolding bwa-mem2 pairtools yahs samtools
 ```
 making directories
 ```bash
@@ -13,7 +13,8 @@ cd pairstools
 Linking assembly and Hi-C reads
 
 ``bash
-
+ln -s ../../assembly/hifiasm_hic_slurm/Isc_HiC.hic.p_ctg.fasta .
+ln -s ../../ncbi_data/hi-c_reads/*fq.gz .
 ```
 
 Making chromosome size file to run the pairstools
