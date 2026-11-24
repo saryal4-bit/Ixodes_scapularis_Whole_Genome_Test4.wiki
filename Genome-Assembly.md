@@ -131,8 +131,67 @@ multiqc . -n long_reads_mutliqc
 
 # 2. Assembly without Hi-C
 
-***
+Directory Setup and linking the trimmed reads
 
+## Using Slurm
+```bash
+mkdir assembly_without_HiC
+cd assembly_without_HiC
+mkdir hifiasm_slurm
+cd hifiasm_slurm/
+conda activate assembly
+
+ln -s ../trimmed_reads/trimmed_long_reads/*trimmed.fq.gz .
+ln -s ../trimmed_reads/trimmed_short_reads/*trimmed.fq.gz .
+
+nano run_hifiasm.qsh
+```
+Slurm file to run the hifiasm using long reads  
+```bash
+#!/bin/bash
+#SBATCH --job-name=hifiasm
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=40
+#SBATCH --mem=300G
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=long-bigmem
+#SBATCH --qos=long-bigmem
+#SBATCH --time=48:00:00
+#SBATCH -o outfiles/%x_%A.out
+#SBATCH -e outfiles/%x_%A.err
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=saryal4@vols.utk.edu
+set -eu
+eval "$(conda shell.bash hook)"
+conda activate assembly
+
+HIFI_READS="Pal_Lab_Ix_scap_low_HiFi90.trimmed.fq.gz Pal_Lab_Ix_scap_low_HiFi91.trimmed.fq.gz Pal_Lab_Ix_scap_uli_HiFi88.trimmed.fq.gz Pal_Lab_Ix_scap_uli_HiFi89.trimmed.fq.gz"
+PREFIX=Isc_hifiasm
+
+hifiasm \
+        -o $PREFIX \
+        -t 40 \
+        --n-hap 2 \
+        --n-weight 10 \
+        --f-perturb 0.25 \
+        --n-perturb 100000 \
+        --h1 $HIC_R1 \
+        --h2 $HIC_R2 \
+        $HIFI_READS \
+        >& ${PREFIX}_hgsize2.1g_nhap2_nweight10_fperturb0.25_nperturb100000.log
+```
+Using Sphinx
+```bash
+mkdir hifiasm_sphinx
+cd hifiasm_sphinx/
+conda activate assembly
+
+ln -s ../trimmed_reads/trimmed_long_reads/*trimmed.fq.gz .
+ln -s ../trimmed_reads/trimmed_short_reads/*trimmed.fq.gz .
+
+cp ../hifiasm_slurm/run_hifiasm.qsh .
+bash run_hifiasm.qsh
+```
 # 3. Assembly with Hi-C
 
 Directory Setup and linking the trimmed reads
