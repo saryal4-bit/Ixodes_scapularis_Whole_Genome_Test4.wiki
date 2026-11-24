@@ -831,6 +831,11 @@ hifiasm \
         $HIFI_READS \
         >& ${PREFIX}_hgsize2.1g_nhap2_nweight10_fperturb0.25_nperturb100000.log
 ```
+Converting gfa to fast
+
+```bash
+bash gfa2fasta.qsh
+```
 
 ***
 
@@ -839,7 +844,7 @@ new environment because compleasm and oatk clash.
 ```bash
 conda create -c bioconda -n compleasm compleasm
 ```
-Link your assembly!
+making directories
 ```bash
 mkdir QC_hifiasm_hic_slurm
 cd QC_hifiasm_hic_slurm
@@ -917,6 +922,82 @@ for ASM in ../hifiasm_hic_slurm/*p_ctg.fasta; do
 done
 ```
 
+For assembly from Sphinx
+```bash
+mkdir QC_hifiasm_hic_sphinx
+cd QC_hifiasm_hic_sphinx
+nano bbmap.qsh
+nano compleasm.qsh
+```
+Run bbmap to check basic assembly statistics
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=bbmap_stats
+#SBATCH --nodes=1
+#SBATCH --ntasks=2
+#SBATCH --mem=8G
+#SBATCH -A ACF-UTK0011
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=00:30:00
+#SBATCH -o outfiles/%x_%A.out
+#SBATCH -e outfiles/%x_%A.err
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=saryal4@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate assembly
+
+for ASM in ../hifiasm_hic_sphinx/*p_ctg.fasta
+do
+        STATS=$(basename $ASM | sed 's/.fasta/.stats.txt/')
+
+        stats.sh \
+                -Xmx8g \
+                in=$ASM \
+                > $STATS
+done
+```
+
+Run compleasm to check BUSCO completeness.
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=compleasm
+#SBATCH --nodes=1
+#SBATCH --ntasks=12
+#SBATCH --mem=50G
+#SBATCH -A ACF-UTK0011
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=3:00:00
+#SBATCH -o outfiles/%x_%A.out
+#SBATCH -e outfiles/%x_%A.err
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=saryal4@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate compleasm
+
+LINEAGE="arachnida_odb12"
+
+compleasm --version
+
+for ASM in ../hifiasm_hic_sphinx/*p_ctg.fasta; do
+    OUTDIR=$(basename $ASM | sed 's/.fasta/.COMPLEASM/')
+
+    echo "$ASM"
+    echo "$OUTDIR"
+    echo "$LINEAGE"
+
+    compleasm run \
+        -a $ASM \
+        -o $OUTDIR \
+        -t 12 \
+        -l $LINEAGE
+done
+```
 # 5. Results
 ## Assembly statistics (BBMap)
 
