@@ -189,6 +189,8 @@ k-mer histogram from Slurm
 grep "ha_hist_line" Isc_HiC_hgsize2.1g_nhap2_nweight10_fperturb0.25_nperturb100000.log | sed 's/.*\] *//' > hifiasm_kmer_hist.txt
 cat hifiasm_kmer_hist.txt
 
+#Note: Divide total number of bases/ genome size
+
 (base) /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/hifiasm_hic_slurm$ cat hifiasm_kmer_hist.txt 
 2: ****************************************************************************************************> 162087019
 3: ****************************************************************************************************> 112231168
