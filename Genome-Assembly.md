@@ -131,6 +131,8 @@ multiqc . -n long_reads_mutliqc
 
 # 2. Assembly without Hi-C
 
+***
+
 # 3. Assembly with Hi-C
 
 Directory Setup and linking the trimmed reads
@@ -830,6 +832,8 @@ hifiasm \
         >& ${PREFIX}_hgsize2.1g_nhap2_nweight10_fperturb0.25_nperturb100000.log
 ```
 
+***
+
 # 4. Assembly QC
 new environment because compleasm and oatk clash.
 ```bash
@@ -860,7 +864,7 @@ Run bbmap to check basic assembly statistics
 #SBATCH --mail-user=saryal4@vols.utk.edu
 
 eval "$(conda shell.bash hook)"
-conda activate bbmap
+conda activate assembly
 
 for ASM in ../hifiasm_hic_slurm/*p_ctg.fasta
 do
@@ -911,5 +915,7 @@ for ASM in ../hifiasm_hic_slurm/*p_ctg.fasta; do
         -l $LINEAGE
 done
 ```
+
+***
 
 # 5. Organelle Assembly (oatk)
