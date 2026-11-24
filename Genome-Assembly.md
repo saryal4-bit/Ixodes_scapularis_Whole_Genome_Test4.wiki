@@ -917,5 +917,43 @@ for ASM in ../hifiasm_hic_slurm/*p_ctg.fasta; do
 done
 ```
 
+# 5. Results
+## Assembly statistics (BBMap `stats.sh`)
 
-# 5. Organelle Assembly (oatk)
+| Metric | hap1 | hap2 | Primary |
+|---|---:|---:|---:|
+| Contigs (= scaffolds, no gaps) | 10,074 | 15,958 | 9,648 |
+| Total length (Mb) | 1,861.03 | 2,721.20 | 2,809.79 |
+| Max contig length (Mb) | 9.03 | 10.89 | 13.70 |
+| N50 (length) | 695.98 Kbp | 794.75 Kbp | 1.861 Mbp |
+| L50 (contig count) | 678 | 844 | 378 |
+| N90 (length) | 61.42 Kbp | 45.88 Kbp | 145.39 Kbp |
+| L90 (contig count) | 3,642 | 6,055 | 2,166 |
+| % of genome in contigs > 50 Kbp | 91.22% | 89.17% | 93.79% |
+| GC content | 46.20% | 46.30% | 46.27% |
+| Gaps (N) | 0.000% | 0.000% | 0.000% |
+
+### Contig length distribution (contigs ≥ threshold)
+
+| Min length | hap1 contigs | hap1 total (Mb) | hap2 contigs | hap2 total (Mb) | Primary contigs | Primary total (Mb) |
+|---|---:|---:|---:|---:|---:|---:|
+| 50 Kbp | 4,056 | 1,697.72 | 5,584 | 2,426.58 | 3,551 | 2,635.22 |
+| 100 Kbp | 3,038 | 1,627.86 | 3,688 | 2,299.57 | 2,416 | 2,559.07 |
+| 500 Kbp | 1,002 | 1,120.96 | 1,409 | 1,717.62 | 1,249 | 2,259.58 |
+| 1 Mbp | 395 | 693.09 | 612 | 1,154.77 | 719 | 1,874.65 |
+| 2.5 Mbp | 53 | 191.26 | 111 | 401.76 | 259 | 1,153.66 |
+| 5 Mbp | 8 | 49.08 | 11 | 73.83 | 74 | 518.51 |
+| 10 Mbp | 0 | 0 | 1 | 10.89 | 7 | 89.46 |
+
+## Gene completeness (compleasm 0.2.10, `arachnida_odb12`, n = 1,123 BUSCOs)
+
+| Category | hap1 | hap2 | Primary |
+|---|---:|---:|---:|
+| **Complete (S + D)** | **94.03% (1,056)** | **97.51% (1,095)** | **99.55% (1,118)** |
+| Single-copy (S) | 89.40% (1,004) | 80.68% (906) | 75.33% (846) |
+| Duplicated (D) | 4.63% (52) | 16.83% (189) | 24.22% (272) |
+| Fragmented (F) | 1.96% (22) | 1.51% (17) | 0.27% (3) |
+| Missing (M) | 4.01% (45) | 0.98% (11) | 0.18% (2) |
+| I | 0.00% (0) | 0.00% (0) | 0.00% (0) |
+
+# 6. Organelle Assembly (oatk)
