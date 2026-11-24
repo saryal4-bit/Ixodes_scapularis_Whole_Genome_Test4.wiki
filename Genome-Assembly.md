@@ -181,6 +181,9 @@ hifiasm \
 k-mer histogram from Slurm
 
 ```bash
+grep "ha_hist_line" Isc_HiC_hgsize2.1g_nhap2_nweight10_fperturb0.25_nperturb100000.log | sed 's/.*\] *//' > hifiasm_kmer_hist.txt
+cat hifiasm_kmer_hist.txt
+
 (base) /lustre/isaac24/proj/UTK0505/saryal4/test4/assembly/hifiasm_hic_slurm$ cat hifiasm_kmer_hist.txt 
 2: ****************************************************************************************************> 162087019
 3: ****************************************************************************************************> 112231168
@@ -827,10 +830,13 @@ hifiasm \
 # 4. Assembly QC
 new environment because compleasm and oatk clash.
 ```bash
-conda create -n compleasm compleasm
+conda create -c bioconda -n compleasm compleasm
 ```
 Link your assembly!
 ```bash
+mkdir QC_hifiasm_hic_slurm
+cd QC_hifiasm_hic_slurm
+
 ```
 
 Run bbmap to check basic assembly statistics
@@ -848,12 +854,12 @@ Run bbmap to check basic assembly statistics
 #SBATCH -o outfiles/%x_%A.out
 #SBATCH -e outfiles/%x_%A.err
 #SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=zsmith10@vols.utk.edux
+#SBATCH --mail-user=saryal4@vols.utk.edu
 
 eval "$(conda shell.bash hook)"
 conda activate bbmap
 
-for ASM in *p_ctg.fasta
+for ASM in ../hifiasm_hic_slurm/*p_ctg.fasta
 do
         STATS=$(basename $ASM | sed 's/.fasta/.stats.txt/')
 
@@ -878,11 +884,13 @@ Run compleasm to check BUSCO completeness.
 #SBATCH --time=3:00:00
 #SBATCH -o outfiles/%x_%A.out
 #SBATCH -e outfiles/%x_%A.err
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=saryal4@vols.utk.edu
 
 eval "$(conda shell.bash hook)"
 conda activate compleasm
 
-ASM="dd_as111_assembly.hic.p_ctg.fasta"
+ASM="../hifiasm_hic_slurm/*p_ctg.fasta"
 LINEAGE="sordariomycetes_odb12"
 OUTDIR=$(basename $ASM | sed 's/.fasta/.COMPLEASM/')
 
