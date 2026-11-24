@@ -891,7 +891,7 @@ eval "$(conda shell.bash hook)"
 conda activate compleasm
 
 ASM="../hifiasm_hic_slurm/*p_ctg.fasta"
-LINEAGE="sordariomycetes_odb12"
+LINEAGE="arachnida_odb12"
 OUTDIR=$(basename $ASM | sed 's/.fasta/.COMPLEASM/')
 
 echo "$ASM"
