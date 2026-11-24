@@ -27,6 +27,9 @@ REF=*fasta
 samtools faidx $REF
 bwa-mem2 index $REF
 
+#File for chrom sizes
+CHROM_SIZES=Isc_HiC.chrom.sizes
+
 # Create chromosome sizes
 cut -f1,2 ${REF}.fai > $CHROM_SIZES
 
