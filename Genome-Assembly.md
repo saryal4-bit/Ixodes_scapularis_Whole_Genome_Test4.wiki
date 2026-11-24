@@ -755,6 +755,38 @@ rest: ****** 189225
 rest: ****** 189483
 ```
 
+Getting GFA to FAST
+
+```bash
+nano gfa2fasta.qsh
+```
+Slurm file for the process
+```bash
+#!/bin/bash
+#SBATCH --job-name=gfa2fasta
+#SBATCH --nodes=1
+#SBATCH --ntasks=2
+#SBATCH --mem=30G
+#SBATCH -A ACF-UTK0011
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=01:00:00
+#SBATCH -o outfiles/%x_%A.out
+#SBATCH -e outfiles/%x_%A.err
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=saryal4@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate assembly
+
+# Convert gfa to fasta format
+for GFA in *ctg.gfa; do
+        FASTA=$(basename $GFA | sed 's/.gfa/.fasta/')
+        gfatools gfa2fa $GFA > $FASTA
+done
+
+```
+
 ## Using sphinx
 Directory Setup and linking the trimmed reads
 ```bash
