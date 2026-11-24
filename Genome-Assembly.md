@@ -141,8 +141,7 @@ mkdir hifiasm_slurm
 cd hifiasm_slurm/
 conda activate assembly
 
-ln -s ../trimmed_reads/trimmed_long_reads/*trimmed.fq.gz .
-ln -s ../trimmed_reads/trimmed_short_reads/*trimmed.fq.gz .
+ln -s ../../assembly//trimmed_reads/trimmed_long_reads/*trimmed.fq.gz .
 
 nano run_hifiasm.qsh
 ```
@@ -186,8 +185,7 @@ mkdir hifiasm_sphinx
 cd hifiasm_sphinx/
 conda activate assembly
 
-ln -s ../trimmed_reads/trimmed_long_reads/*trimmed.fq.gz .
-ln -s ../trimmed_reads/trimmed_short_reads/*trimmed.fq.gz .
+ln -s ../../assembly//trimmed_reads/trimmed_long_reads/*trimmed.fq.gz .
 
 cp ../hifiasm_slurm/run_hifiasm.qsh .
 bash run_hifiasm.qsh
