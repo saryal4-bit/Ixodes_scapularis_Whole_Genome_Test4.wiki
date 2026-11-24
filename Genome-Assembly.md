@@ -14,6 +14,9 @@ cd assembly
 mkdir raw_data
 cd raw_data/
 ```
+
+***
+
 # 1. Read Trimming
 Linking the Hifi reads
 ```bash
@@ -872,7 +875,7 @@ done
 
 Run compleasm to check BUSCO completeness.
 
-```bash
+``bash
 #!/bin/bash
 #SBATCH --job-name=compleasm
 #SBATCH --nodes=1
@@ -890,24 +893,23 @@ Run compleasm to check BUSCO completeness.
 eval "$(conda shell.bash hook)"
 conda activate compleasm
 
-ASM="../hifiasm_hic_slurm/*p_ctg.fasta"
 LINEAGE="arachnida_odb12"
-OUTDIR=$(basename $ASM | sed 's/.fasta/.COMPLEASM/')
 
-echo "$ASM"
-echo "$OUTDIR"
-echo "$LINEAGE"
-
-
-# Run compleasm -- make sure you have version 0.2.8
 compleasm --version
 
-compleasm \
-        run \
+for ASM in ../hifiasm_hic_slurm/*p_ctg.fasta; do
+    OUTDIR=$(basename $ASM | sed 's/.fasta/.COMPLEASM/')
+
+    echo "$ASM"
+    echo "$OUTDIR"
+    echo "$LINEAGE"
+
+    compleasm run \
         -a $ASM \
         -o $OUTDIR \
         -t 12 \
         -l $LINEAGE
+done
 ```
 
 # 5. Organelle Assembly (oatk)
