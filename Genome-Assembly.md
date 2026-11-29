@@ -192,7 +192,11 @@ Getting GFA to FAST
 ```bash
 nano gfa2fasta.qsh
 ```
+Slurm code for gfa2fasta.qsh file
+```bash
 
+
+```
 
 # 3. Assembly QC
 new environment because compleasm and oatk clash.
