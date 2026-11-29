@@ -194,19 +194,40 @@ nano gfa2fasta.qsh
 ```
 Slurm code for gfa2fasta.qsh file
 ```bash
+#!/bin/bash
+#SBATCH --job-name=gfa2fasta
+#SBATCH --nodes=1
+#SBATCH --ntasks=2
+#SBATCH --mem=30G
+#SBATCH -A ACF-UTK0011
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=01:00:00
+#SBATCH -o outfiles/%x_%A.out
+#SBATCH -e outfiles/%x_%A.err
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=saryal4@vols.utk.edu
 
+eval "$(conda shell.bash hook)"
+conda activate assembly
+
+# Convert gfa to fasta format
+for GFA in *ctg.gfa; do
+        FASTA=$(basename $GFA | sed 's/.gfa/.fasta/')
+        gfatools gfa2fa $GFA > $FASTA
+done
 
 ```
 
-# 3. Assembly QC
+# 3. Assembly QC without Hi-C
 new environment because compleasm and oatk clash.
 ```bash
 conda create -c bioconda -n compleasm compleasm
 ```
 making directories
 ```bash
-mkdir QC_hifiasm_hic_slurm
-cd QC_hifiasm_hic_slurm
+mkdir QC_hifiasm_slurm
+cd QC_hifiasm_slurm
 nano bbmap.qsh
 nano compleasm.qsh
 ```
@@ -231,7 +252,7 @@ Run bbmap to check basic assembly statistics
 eval "$(conda shell.bash hook)"
 conda activate assembly
 
-for ASM in ../hifiasm_hic_slurm/*p_ctg.fasta
+for ASM in ../hifiasm_slurm/*p_ctg.fasta
 do
         STATS=$(basename $ASM | sed 's/.fasta/.stats.txt/')
 
@@ -266,7 +287,7 @@ LINEAGE="arachnida_odb12"
 
 compleasm --version
 
-for ASM in ../hifiasm_hic_slurm/*p_ctg.fasta; do
+for ASM in ../hifiasm_slurm/*p_ctg.fasta; do
     OUTDIR=$(basename $ASM | sed 's/.fasta/.COMPLEASM/')
 
     echo "$ASM"
@@ -283,8 +304,8 @@ done
 
 For assembly from Sphinx
 ```bash
-mkdir QC_hifiasm_hic_sphinx
-cd QC_hifiasm_hic_sphinx
+mkdir QC_hifiasm_sphinx
+cd QC_hifiasm_sphinx
 nano bbmap.qsh
 nano compleasm.qsh
 ```
@@ -308,7 +329,7 @@ Run bbmap to check basic assembly statistics
 eval "$(conda shell.bash hook)"
 conda activate assembly
 
-for ASM in ../hifiasm_hic_sphinx/*p_ctg.fasta
+for ASM in ../hifiasm_sphinx/*p_ctg.fasta
 do
         STATS=$(basename $ASM | sed 's/.fasta/.stats.txt/')
 
@@ -343,7 +364,7 @@ LINEAGE="arachnida_odb12"
 
 compleasm --version
 
-for ASM in ../hifiasm_hic_sphinx/*p_ctg.fasta; do
+for ASM in ../hifiasm_sphinx/*p_ctg.fasta; do
     OUTDIR=$(basename $ASM | sed 's/.fasta/.COMPLEASM/')
 
     echo "$ASM"
@@ -357,46 +378,6 @@ for ASM in ../hifiasm_hic_sphinx/*p_ctg.fasta; do
         -l $LINEAGE
 done
 ```
-Run compleasm to check BUSCO completeness with arachnida_odb10 (reference assembly used it)
-
-```bash
-#!/bin/bash
-#SBATCH --job-name=compleasm
-#SBATCH --nodes=1
-#SBATCH --ntasks=12
-#SBATCH --mem=50G
-#SBATCH -A ACF-UTK0011
-#SBATCH --partition=short
-#SBATCH --qos=short
-#SBATCH --time=3:00:00
-#SBATCH -o outfiles/%x_%A.out
-#SBATCH -e outfiles/%x_%A.err
-#SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=saryal4@vols.utk.edu
-
-eval "$(conda shell.bash hook)"
-conda activate compleasm
-
-LINEAGE="arachnida_odb10"
-
-compleasm --version
-
-for ASM in ../../hifiasm_hic_sphinx/*p_ctg.fasta; do
-    OUTDIR=$(basename $ASM | sed 's/.fasta/.COMPLEASM/')
-
-    echo "$ASM"
-    echo "$OUTDIR"
-    echo "$LINEAGE"
-
-    compleasm run \
-        -a $ASM \
-        -o $OUTDIR \
-        -t 12 \
-        -l $LINEAGE
-done
-```
-
-
 
 # 4. Assembly with Hi-C
 
