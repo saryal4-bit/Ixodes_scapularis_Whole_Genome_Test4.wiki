@@ -1,5 +1,8 @@
 # Preparation
 
+<details>
+<summary><h2>Preparation</h2></summary>
+
 Conda Environment for genome assembly.
 ```bash
 conda create -n assembly -c bioconda fastp fastplong hifiasm oatk samtools gfatools bbmap
@@ -14,10 +17,14 @@ cd assembly
 mkdir raw_data
 cd raw_data/
 ```
+</details>
 
-***
 
 # 1. Read Trimming
+
+<details>
+<summary><h2>Read Trimming</h2></summary>
+
 Linking the Hifi reads
 ```bash
 #Hifi Reads
@@ -128,8 +135,14 @@ Doing multiqc to check the quality of reads after trimming.
 ```bash
 multiqc . -n long_reads_mutliqc
 ```
+</details>
+
 
 # 2. Assembly without Hi-C
+
+<details>
+<summary><h2>Assembly without Hi-C</h2></summary>
+
 
 Directory Setup and linking the trimmed reads
 
@@ -218,8 +231,13 @@ for GFA in *ctg.gfa; do
 done
 
 ```
+</details>
 
 # 3. Assembly QC without Hi-C
+
+<details>
+<summary><h2>Assembly QC without Hi-C</h2></summary>
+
 new environment because compleasm and oatk clash.
 ```bash
 conda create -c bioconda -n compleasm compleasm
@@ -378,6 +396,7 @@ for ASM in ../hifiasm_sphinx/*p_ctg.fasta; do
         -l $LINEAGE
 done
 ```
+</details>
 
 # 4. Results from Assembly Hifiasm without Hi-C reads
 
@@ -533,6 +552,9 @@ Gene completeness (compleasm)
 
 
 # 5. Assembly with Hi-C
+
+<details>
+<summary><h2>Assembly with Hi-C</h2></summary>
 
 Directory Setup and linking the trimmed reads
 ## Using Slurm
@@ -775,9 +797,13 @@ Converting gfa to fast
 bash gfa2fasta.qsh
 ```
 
-***
+</details>
 
 # 6. Assembly QC Hifiasm with HiC
+
+<details>
+<summary><h2>Assembly QC with Hi-C</h2></summary>
+
 new environment because compleasm and oatk clash.
 ```bash
 conda create -c bioconda -n compleasm compleasm
@@ -974,6 +1000,7 @@ for ASM in ../../hifiasm_hic_sphinx/*p_ctg.fasta; do
         -l $LINEAGE
 done
 ```
+</details>
 # 7. Results from Hifiasm with Hi-C reads
 
 Assembly statistics (BBMap)
@@ -1125,7 +1152,6 @@ Gene completeness (compleasm)
 
 
 # 8. Comparison : hifiasm with Hi-C vs without Hi-C
-
 
 ### Assembly contiguity
 
