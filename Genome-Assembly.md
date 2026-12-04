@@ -1048,7 +1048,7 @@ Gene completeness (compleasm 0.2.10, `arachnida_odb12`, n = 1,123 BUSCOs)
 | I | 0.00% (0) | 0.00% (0) | 0.00% (0) 
 
 <details>
-<summary><h2>Results from bbmap and compleasm files</h2></summary>
+<summary><h2>7.1 Results from bbmap and compleasm files</h2></summary>
 ## 7.1 Results from bbmap and compleasm files
 
 Base composition
@@ -1159,8 +1159,6 @@ Gene completeness (compleasm)
 | N: Total BUSCOs | 1,123 | 1,123 | 1,123 |
 
 </details>
-<summary><h2>Results from bbmap and compleasm files</h2></summary>
-
 
 # 8. Comparison : hifiasm with Hi-C vs without Hi-C
 
