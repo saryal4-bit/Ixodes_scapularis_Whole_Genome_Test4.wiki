@@ -1215,15 +1215,15 @@ Gene completeness (compleasm)
 - Completeness of the primary assemblies (99.5%) is similar to the reference (98.8%). 
 - Only the hap1 (+Hi-C) assembly has a duplication level (4.63%) close to the reference (5.2%).
 
-## Genome Size (Gb (Reference vs Assemblies)
+## Genome Size (Reference vs Assemblies)
 
 | Assembly | With Hi-C | Without Hi-C | Reference |
 |---|---|---|---|
-| Reference 1 (GCF_016920785.2, Pal lab) | - | - | 2.23 |
-| Reference 2 (GCA_031841145.2, IscGN) | - | - | 2.51 |
-| hap1 | 1.86 | 2.41 | - |
-| hap2 | 2.72 | 2.13 | - |
-| Primary | 2.81 | 2.81 | - |
+| Reference 1 (GCF_016920785.2, Pal lab) | - | - | 2.23 Gb|
+| Reference 2 (GCA_031841145.2, IscGN) | - | - | 2.51 Gb|
+| hap1 | 1.86 | 2.41 Gb | - |
+| hap2 | 2.72 | 2.13 Gb | - |
+| Primary | 2.81 | 2.81 Gb| - |
 
 ## Key observations
 - Primary assembly is essentially unchanged by Hi-C. Size (~2.81 Gb), N50 (1.86 vs 1.84 Mbp), max contig (13.70 Mb) and BUSCO completeness (99.55% vs 99.47%) are nearly identical. 
