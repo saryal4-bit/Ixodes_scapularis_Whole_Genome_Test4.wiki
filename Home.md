@@ -8,3 +8,4 @@ Contents:
 # 2. Data Acquisition [Data Acquisition](https://github.com/saryal4-bit/Ixodes_scapularis_Whole_Genome_Test4/wiki/Data-Acquisition)
 # 3. Genome Assembly [Genome Assembly](https://github.com/saryal4-bit/Ixodes_scapularis_Whole_Genome_Test4/wiki/Genome-Assembly)
 # 4. Genome Scaffolding [Genome Scaffolding](https://github.com/saryal4-bit/Ixodes_scapularis_Whole_Genome_Test4/wiki/Genome-Scaffolding)
+# 5. Directory Structure [Directories](https://github.com/saryal4-bit/Ixodes_scapularis_Whole_Genome_Test4/wiki/Directory-Structure)
