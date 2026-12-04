@@ -1210,10 +1210,7 @@ Gene completeness (compleasm)
 - Completeness of the primary assemblies (99.5%) is similar to the reference (98.8%). It is slightly higher, but the gene sets differ, so this should not be over-interpreted.
 - Only the hap1 (+Hi-C) assembly has a duplication level (4.63%) close to the reference (5.2%), consistent with cleaner haplotype separation there.
 
-# 8.Genome Size
-
-## Genome size (Gb)
-
+# 8.Genome Size (Reference vs Assemblies)
 
 | Assembly | With Hi-C | Without Hi-C |
 |---|---|---|
@@ -1226,7 +1223,7 @@ Gene completeness (compleasm)
 
 ## Key observations
 
-- **Primary assembly is essentially unchanged by Hi-C.** Size (~2.81 Gb), N50 (1.86 vs 1.84 Mbp), max contig (13.70 Mb) and BUSCO completeness (99.55% vs 99.47%) are nearly identical.
+- Primary assembly is essentially unchanged by Hi-C. Size (~2.81 Gb), N50 (1.86 vs 1.84 Mbp), max contig (13.70 Mb) and BUSCO completeness (99.55% vs 99.47%) are nearly identical.
 - **Haplotype assemblies differ most.** With Hi-C, hap1 is 1.86 Gb and hap2 is 2.72 Gb (strongly unbalanced). Without Hi-C they are 2.41 Gb and 2.13 Gb. The combined hap1 + hap2 size is similar (4.58 vs 4.55 Gb).
 - **Contiguity of the haplotype assemblies was higher without Hi-C** (N50 869/994 Kbp vs 696/795 Kbp; more contigs ≥ 10 Mbp).
 - **BUSCO per haplotype:** Hi-C gave a more complete hap2 (97.51% vs 91.01%; missing 0.98% vs 6.68%). hap1 completeness is similar (94.03% vs 94.74%), but hap1 duplication is much lower with Hi-C (4.63% vs 17.36%), consistent with cleaner phasing of hap1.
