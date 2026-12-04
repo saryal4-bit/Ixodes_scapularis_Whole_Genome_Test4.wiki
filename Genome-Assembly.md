@@ -379,7 +379,163 @@ for ASM in ../hifiasm_sphinx/*p_ctg.fasta; do
 done
 ```
 
-# 4. Assembly with Hi-C
+#4. Results from Assembly without Hi-C
+
+## Hifiasm without Hi-C reads (HiFi-only)
+
+Assembly statistics (BBMap)
+
+| Metric | hap1 | hap2 | Primary |
+|---|---|---|---|
+| Contigs (= scaffolds, no gaps) | 15,843 | 9,004 | 10,053 |
+| Total length (Mb) | 2,412.94 | 2,132.46 | 2,808.72 |
+| Max contig length (Mb) | 12.80 | 12.57 | 13.70 |
+| N50 (length) | 868.64 Kbp | 993.67 Kbp | 1.835 Mbp |
+| L50 (contig count) | 652 | 514 | 384 |
+| N90 (length) | 38.91 Kbp | 96.89 Kbp | 136.04 Kbp |
+| L90 (contig count) | 6,201 | 2,820 | 2,239 |
+| % of genome in contigs > 50 Kbp | 87.21% | 93.07% | 93.54% |
+| GC content | 46.25% | 46.26% | 46.27% |
+| Gaps (N) | 0.000% | 0.000% | 0.000% |
+
+Contig length distribution (contigs ≥ threshold)
+
+| Min length | hap1 contigs | hap1 total (Mb) | hap2 contigs | hap2 total (Mb) | Primary contigs | Primary total (Mb) |
+|---|---|---|---|---|---|---|
+| 50 Kbp | 4,665 | 2,104.27 | 3,803 | 1,984.62 | 3,560 | 2,627.24 |
+| 100 Kbp | 3,016 | 1,994.77 | 2,786 | 1,915.94 | 2,447 | 2,552.22 |
+| 500 Kbp | 1,141 | 1,534.15 | 1,116 | 1,486.08 | 1,254 | 2,246.15 |
+| 1 Mbp | 549 | 1,111.04 | 505 | 1,057.77 | 712 | 1,853.25 |
+| 2.5 Mbp | 121 | 467.61 | 117 | 470.34 | 258 | 1,140.75 |
+| 5 Mbp | 18 | 122.26 | 23 | 148.08 | 68 | 477.10 |
+| 10 Mbp | 2 | 25.56 | 1 | 12.57 | 7 | 89.45 |
+
+Gene completeness (compleasm 0.2.10, arachnida_odb12, n = 1,123 BUSCOs)
+
+| Category | hap1 | hap2 | Primary |
+|---|---|---|---|
+| Complete (S + D) | 94.74% (1,064) | 91.01% (1,022) | 99.47% (1,117) |
+| Single-copy (S) | 77.38% (869) | 81.57% (916) | 74.71% (839) |
+| Duplicated (D) | 17.36% (195) | 9.44% (106) | 24.76% (278) |
+| Fragmented (F) | 2.14% (24) | 2.32% (26) | 0.27% (3) |
+| Missing (M) | 3.12% (35) | 6.68% (75) | 0.27% (3) |
+| I | 0.00% (0) | 0.00% (0) | 0.00% (0) |
+
+Results as in the bbmap and compleasm files
+
+Assembly statistics (BBMap stats.sh)
+
+Base composition
+
+| Metric | hap1 | hap2 | Primary |
+|---|---|---|---|
+| A | 0.2687 | 0.2688 | 0.2687 |
+| C | 0.2314 | 0.2314 | 0.2314 |
+| G | 0.2312 | 0.2311 | 0.2313 |
+| T | 0.2688 | 0.2687 | 0.2686 |
+| N | 0.0000 | 0.0000 | 0.0000 |
+| IUPAC | 0.0000 | 0.0000 | 0.0000 |
+| Other | 0.0000 | 0.0000 | 0.0000 |
+| GC | 0.4625 | 0.4626 | 0.4627 |
+| GC_stdev | 0.0388 | 0.0366 | 0.0402 |
+
+Main genome summary
+
+| Metric | hap1 | hap2 | Primary |
+|---|---|---|---|
+| Main genome scaffold total | 15,843 | 9,004 | 10,053 |
+| Main genome contig total | 15,843 | 9,004 | 10,053 |
+| Main genome scaffold sequence total | 2412.942 Mb | 2132.455 Mb | 2808.722 Mb |
+| Main genome contig sequence total | 2412.942 Mb | 2132.455 Mb | 2808.722 Mb |
+| Gap | 0.000% | 0.000% | 0.000% |
+| Main genome scaffold N/L50 | 652 / 868.642 Kbp | 514 / 993.67 Kbp | 384 / 1.835 Mbp |
+| Main genome contig N/L50 | 652 / 868.642 Kbp | 514 / 993.67 Kbp | 384 / 1.835 Mbp |
+| Main genome scaffold N/L90 | 6,201 / 38.908 Kbp | 2,820 / 96.885 Kbp | 2,239 / 136.041 Kbp |
+| Main genome contig N/L90 | 6,201 / 38.908 Kbp | 2,820 / 96.885 Kbp | 2,239 / 136.041 Kbp |
+| Max scaffold length | 12.802 Mbp | 12.568 Mbp | 13.703 Mbp |
+| Max contig length | 12.802 Mbp | 12.568 Mbp | 13.703 Mbp |
+| Number of scaffolds > 50 KB | 4,665 | 3,803 | 3,559 |
+| % main genome in scaffolds > 50 KB | 87.21% | 93.07% | 93.54% |
+
+N/L values are given as count / length, as printed by BBMap.
+
+Length distribution
+
+| Min scaffold length | Assembly | Scaffolds | Contigs | Total scaffold length (bp) | Total contig length (bp) | Scaffold contig coverage |
+|---|---|---|---|---|---|---|
+| All | hap1 | 15,843 | 15,843 | 2,412,942,160 | 2,412,942,160 | 100.00% |
+| All | hap2 | 9,004 | 9,004 | 2,132,455,365 | 2,132,455,365 | 100.00% |
+| All | Primary | 10,053 | 10,053 | 2,808,722,556 | 2,808,722,556 | 100.00% |
+| 100 | hap1 | 15,843 | 15,843 | 2,412,942,160 | 2,412,942,160 | 100.00% |
+| 100 | hap2 | — | — | — | — | — |
+| 100 | Primary | 10,053 | 10,053 | 2,808,722,556 | 2,808,722,556 | 100.00% |
+| 250 | hap1 | 15,842 | 15,842 | 2,412,941,947 | 2,412,941,947 | 100.00% |
+| 250 | hap2 | — | — | — | — | — |
+| 250 | Primary | 10,052 | 10,052 | 2,808,722,343 | 2,808,722,343 | 100.00% |
+| 500 | hap1 | 15,834 | 15,834 | 2,412,938,923 | 2,412,938,923 | 100.00% |
+| 500 | hap2 | — | — | — | — | — |
+| 500 | Primary | 10,044 | 10,044 | 2,808,719,319 | 2,808,719,319 | 100.00% |
+| 1 Kbp | hap1 | 15,832 | 15,832 | 2,412,937,615 | 2,412,937,615 | 100.00% |
+| 1 Kbp | hap2 | — | — | — | — | — |
+| 1 Kbp | Primary | 10,042 | 10,042 | 2,808,718,011 | 2,808,718,011 | 100.00% |
+| 2.5 Kbp | hap1 | 15,831 | 15,831 | 2,412,936,515 | 2,412,936,515 | 100.00% |
+| 2.5 Kbp | hap2 | — | — | — | — | — |
+| 2.5 Kbp | Primary | 10,041 | 10,041 | 2,808,716,911 | 2,808,716,911 | 100.00% |
+| 5 Kbp | hap1 | 15,831 | 15,831 | 2,412,936,515 | 2,412,936,515 | 100.00% |
+| 5 Kbp | hap2 | 9,004 | 9,004 | 2,132,455,365 | 2,132,455,365 | 100.00% |
+| 5 Kbp | Primary | 10,041 | 10,041 | 2,808,716,911 | 2,808,716,911 | 100.00% |
+| 10 Kbp | hap1 | 15,820 | 15,820 | 2,412,837,859 | 2,412,837,859 | 100.00% |
+| 10 Kbp | hap2 | 9,003 | 9,003 | 2,132,445,605 | 2,132,445,605 | 100.00% |
+| 10 Kbp | Primary | 10,033 | 10,033 | 2,808,644,922 | 2,808,644,922 | 100.00% |
+| 25 Kbp | hap1 | 10,772 | 10,772 | 2,312,857,302 | 2,312,857,302 | 100.00% |
+| 25 Kbp | hap2 | 6,839 | 6,839 | 2,089,230,184 | 2,089,230,184 | 100.00% |
+| 25 Kbp | Primary | 7,228 | 7,228 | 2,753,283,527 | 2,753,283,527 | 100.00% |
+| 50 Kbp | hap1 | 4,665 | 4,665 | 2,104,269,427 | 2,104,269,427 | 100.00% |
+| 50 Kbp | hap2 | 3,803 | 3,803 | 1,984,619,260 | 1,984,619,260 | 100.00% |
+| 50 Kbp | Primary | 3,560 | 3,560 | 2,627,244,563 | 2,627,244,563 | 100.00% |
+| 100 Kbp | hap1 | 3,016 | 3,016 | 1,994,765,957 | 1,994,765,957 | 100.00% |
+| 100 Kbp | hap2 | 2,786 | 2,786 | 1,915,938,079 | 1,915,938,079 | 100.00% |
+| 100 Kbp | Primary | 2,447 | 2,447 | 2,552,218,323 | 2,552,218,323 | 100.00% |
+| 250 Kbp | hap1 | 1,925 | 1,925 | 1,817,194,288 | 1,817,194,288 | 100.00% |
+| 250 Kbp | hap2 | 1,884 | 1,884 | 1,763,957,859 | 1,763,957,859 | 100.00% |
+| 250 Kbp | Primary | 1,794 | 1,794 | 2,443,734,355 | 2,443,734,355 | 100.00% |
+| 500 Kbp | hap1 | 1,141 | 1,141 | 1,534,145,995 | 1,534,145,995 | 100.00% |
+| 500 Kbp | hap2 | 1,116 | 1,116 | 1,486,084,681 | 1,486,084,681 | 100.00% |
+| 500 Kbp | Primary | 1,254 | 1,254 | 2,246,150,176 | 2,246,150,176 | 100.00% |
+| 1 Mbp | hap1 | 549 | 549 | 1,111,042,629 | 1,111,042,629 | 100.00% |
+| 1 Mbp | hap2 | 505 | 505 | 1,057,770,566 | 1,057,770,566 | 100.00% |
+| 1 Mbp | Primary | 712 | 712 | 1,853,252,848 | 1,853,252,848 | 100.00% |
+| 2.5 Mbp | hap1 | 121 | 121 | 467,613,017 | 467,613,017 | 100.00% |
+| 2.5 Mbp | hap2 | 117 | 117 | 470,342,247 | 470,342,247 | 100.00% |
+| 2.5 Mbp | Primary | 258 | 258 | 1,140,750,406 | 1,140,750,406 | 100.00% |
+| 5 Mbp | hap1 | 18 | 18 | 122,262,198 | 122,262,198 | 100.00% |
+| 5 Mbp | hap2 | 23 | 23 | 148,083,196 | 148,083,196 | 100.00% |
+| 5 Mbp | Primary | 68 | 68 | 477,102,578 | 477,102,578 | 100.00% |
+| 10 Mbp | hap1 | 2 | 2 | 25,564,888 | 25,564,888 | 100.00% |
+| 10 Mbp | hap2 | 1 | 1 | 12,568,393 | 12,568,393 | 100.00% |
+| 10 Mbp | Primary | 7 | 7 | 89,449,434 | 89,449,434 | 100.00% |
+
+Gene completeness (compleasm)
+
+| | hap1 | hap2 | Primary |
+|---|---|---|---|
+| compleasm version | 0.2.10 | 0.2.10 | 0.2.10 |
+| Lineage dataset | arachnida_odb12 | arachnida_odb12 | arachnida_odb12 |
+| Lineage creation date | 2026-05-22 | 2026-05-22 | 2026-05-22 |
+| Genomes in lineage | 34 | 34 | 34 |
+| Number of BUSCOs (N) | 1,123 | 1,123 | 1,123 |
+
+| Category | hap1 | hap2 | Primary |
+|---|---|---|---|
+| S: Complete, single-copy | 77.38% (869) | 81.57% (916) | 74.71% (839) |
+| D: Complete, duplicated | 17.36% (195) | 9.44% (106) | 24.76% (278) |
+| F: Fragmented | 2.14% (24) | 2.32% (26) | 0.27% (3) |
+| I | 0.00% (0) | 0.00% (0) | 0.00% (0) |
+| M: Missing | 3.12% (35) | 6.68% (75) | 0.27% (3) |
+| N: Total BUSCOs | 1,123 | 1,123 | 1,123 |
+
+
+# 5. Assembly with Hi-C
 
 Directory Setup and linking the trimmed reads
 ## Using Slurm
@@ -1087,7 +1243,7 @@ bash gfa2fasta.qsh
 
 ***
 
-# 5. Assembly QC
+# 6. Assembly QC Hifiasm with HiC
 new environment because compleasm and oatk clash.
 ```bash
 conda create -c bioconda -n compleasm compleasm
@@ -1284,7 +1440,7 @@ for ASM in ../../hifiasm_hic_sphinx/*p_ctg.fasta; do
         -l $LINEAGE
 done
 ```
-# 5. Results
+# 7. Results from Hifiasm with HiC
 ## Assembly statistics (BBMap)
 
 | Metric | hap1 | hap2 | Primary |
@@ -1321,10 +1477,7 @@ done
 | Duplicated (D) | 4.63% (52) | 16.83% (189) | 24.22% (272) |
 | Fragmented (F) | 1.96% (22) | 1.51% (17) | 0.27% (3) |
 | Missing (M) | 4.01% (45) | 0.98% (11) | 0.18% (2) |
-| I | 0.00% (0) | 0.00% (0) | 0.00% (0) |
-
-# 6. Results as in the bbmap and compleasm files
-## Assembly statistics (BBMap `stats.sh`)
+| I | 0.00% (0) | 0.00% (0) | 0.00% (0) 
 
 ### Base composition
 
@@ -1436,4 +1589,39 @@ done
 | N: Total BUSCOs | 1,123 | 1,123 | 1,123 |
 
 
-# 7. Organelle Assembly (oatk)
+# 8. Comaprison
+## Comparison: hifiasm with Hi-C vs without Hi-C
+
+### Assembly contiguity
+
+| Metric | hap1 (+Hi-C) | hap1 (no Hi-C) | hap2 (+Hi-C) | hap2 (no Hi-C) | Primary (+Hi-C) | Primary (no Hi-C) |
+|---|---|---|---|---|---|---|
+| Contigs | 10,074 | 15,843 | 15,958 | 9,004 | 9,648 | 10,053 |
+| Total length (Mb) | 1,861.03 | 2,412.94 | 2,721.20 | 2,132.46 | 2,809.79 | 2,808.72 |
+| Max contig (Mb) | 9.03 | 12.80 | 10.89 | 12.57 | 13.70 | 13.70 |
+| N50 (Kbp) | 695.98 | 868.64 | 794.75 | 993.67 | 1,861 | 1,835 |
+| L50 | 678 | 652 | 844 | 514 | 378 | 384 |
+| N90 (Kbp) | 61.42 | 38.91 | 45.88 | 96.89 | 145.39 | 136.04 |
+| L90 | 3,642 | 6,201 | 6,055 | 2,820 | 2,166 | 2,239 |
+| % in contigs > 50 Kbp | 91.22 | 87.21 | 89.17 | 93.07 | 93.79 | 93.54 |
+| Contigs ≥ 1 Mbp | 395 | 549 | 612 | 505 | 719 | 712 |
+| Contigs ≥ 10 Mbp | 0 | 2 | 1 | 1 | 7 | 7 |
+| GC (%) | 46.20 | 46.25 | 46.30 | 46.26 | 46.27 | 46.27 |
+
+### Gene completeness (compleasm, arachnida_odb12, n = 1,123)
+
+| Category | hap1 (+Hi-C) | hap1 (no Hi-C) | hap2 (+Hi-C) | hap2 (no Hi-C) | Primary (+Hi-C) | Primary (no Hi-C) |
+|---|---|---|---|---|---|---|
+| Complete (S+D) | 94.03% | 94.74% | 97.51% | 91.01% | 99.55% | 99.47% |
+| Single-copy (S) | 89.40% | 77.38% | 80.68% | 81.57% | 75.33% | 74.71% |
+| Duplicated (D) | 4.63% | 17.36% | 16.83% | 9.44% | 24.22% | 24.76% |
+| Fragmented (F) | 1.96% | 2.14% | 1.51% | 2.32% | 0.27% | 0.27% |
+| Missing (M) | 4.01% | 3.12% | 0.98% | 6.68% | 0.18% | 0.27% |
+
+### Key observations
+
+- **Primary assembly is essentially unchanged by Hi-C.** Size (~2.81 Gb), N50 (1.86 vs 1.84 Mbp), max contig (13.70 Mb) and BUSCO completeness (99.55% vs 99.47%) are nearly identical.
+- **Haplotype assemblies differ most.** With Hi-C, hap1 is 1.86 Gb and hap2 is 2.72 Gb (strongly unbalanced). Without Hi-C they are 2.41 Gb and 2.13 Gb. The combined hap1 + hap2 size is similar (4.58 vs 4.55 Gb).
+- **Contiguity of the haplotype assemblies was higher without Hi-C** (N50 869/994 Kbp vs 696/795 Kbp; more contigs ≥ 10 Mbp).
+- **BUSCO per haplotype:** Hi-C gave a more complete hap2 (97.51% vs 91.01%; missing 0.98% vs 6.68%). hap1 completeness is similar (94.03% vs 94.74%), but hap1 duplication is much lower with Hi-C (4.63% vs 17.36%), consistent with cleaner phasing of hap1.
+- **Primary is not haplotype-resolved.** Its 2.81 Gb length and ~24% duplicated BUSCOs point to retained haplotigs. Purging (e.g., purge_dups) would likely reduce size and duplication.
