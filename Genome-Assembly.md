@@ -1201,7 +1201,7 @@ Gene completeness (compleasm)
 
 ## Gene completeness comparison (reference vs assemblies)
 
-| Category | Reference (GCF_016920785.2)* | hap1 (+Hi-C) | hap1 (no Hi-C) | hap2 (+Hi-C) | hap2 (no Hi-C) | Primary (+Hi-C) | Primary (no Hi-C) |
+| Category | Reference (GCF_016920785.2) | hap1 (+Hi-C) | hap1 (no Hi-C) | hap2 (+Hi-C) | hap2 (no Hi-C) | Primary (+Hi-C) | Primary (no Hi-C) |
 |---|---|---|---|---|---|---|---|
 | Complete (S+D) | 98.8% | 94.03% | 94.74% | 97.51% | 91.01% | 99.55% | 99.47% |
 | Single-copy (S) | 93.6% | 89.40% | 77.38% | 80.68% | 81.57% | 75.33% | 74.71% |
@@ -1215,18 +1215,18 @@ Gene completeness (compleasm)
 - Completeness of the primary assemblies (99.5%) is similar to the reference (98.8%). 
 - Only the hap1 (+Hi-C) assembly has a duplication level (4.63%) close to the reference (5.2%).
 
-## Genome Size (Reference vs Assemblies)
+## Genome Size (Gb (Reference vs Assemblies)
 
-| Assembly | With Hi-C | Without Hi-C |
-|---|---|---|
-| Reference 1 (GCF_016920785.2, Pal lab) | - | 2.23 |
-| Reference 2 (GCA_031841145.2, IscGN) | 2.51 | - |
-| hap1 | 1.86 | 2.41 |
-| hap2 | 2.72 | 2.13 |
-| Primary | 2.81 | 2.81 |
+| Assembly | With Hi-C | Without Hi-C | Reference |
+|---|---|---|---|
+| Reference 1 (GCF_016920785.2, Pal lab) | - | - | 2.23 |
+| Reference 2 (GCA_031841145.2, IscGN) | - | - | 2.51 |
+| hap1 | 1.86 | 2.41 | - |
+| hap2 | 2.72 | 2.13 | - |
+| Primary | 2.81 | 2.81 | - |
 
 ## Key observations
-- Primary assembly is essentially unchanged by Hi-C. Size (~2.81 Gb), N50 (1.86 vs 1.84 Mbp), max contig (13.70 Mb) and BUSCO completeness (99.55% vs 99.47%) are nearly identical. But, the 
+- Primary assembly is essentially unchanged by Hi-C. Size (~2.81 Gb), N50 (1.86 vs 1.84 Mbp), max contig (13.70 Mb) and BUSCO completeness (99.55% vs 99.47%) are nearly identical. 
 - Haplotype assemblies differ most when using Hi-C or not. With Hi-C, hap1 is 1.86 Gb and hap2 is 2.72 Gb. Without Hi-C hap1 and hap2 are 2.41 Gb and 2.13 Gb which seems reasonable. Also, the Contiguity of the haplotype assemblies is higher without Hi-C (N50 869/994 Kbp vs 696/795 Kbp). It might be due to the Hi-C that I used are from different project. 
 
 
@@ -1237,7 +1237,7 @@ Gene completeness (compleasm)
 |---|---|---|---|---|
 | Assembly level | Scaffold (no assembled chromosomes) | Chromosome (13 autosomes + X + Y) | Contig | Contig |
 | Assembly method | hifiasm; purge_dups; Proximo Hi-C | hifiasm v0.16.1; ALLHiC | hifiasm (+Hi-C) | hifiasm (HiFi only) |
-| Genome size / total ungapped (Gb) | 2.23 | 2.5 | 2.81 | 2.81 |
+| Genome size / total ungapped (Gb) | 2.23 | 2.51 | 2.81 | 2.81 |
 | Number of scaffolds | 648 | 584 (569 unplaced) | 9,648 (= contigs) | 10,053 (= contigs) |
 | Scaffold N50 | 132.1 Mb | 208.1 Mb | 1.861 Mb | 1.835 Mb |
 | Scaffold L50 | 6 | 5 | 378 | 384 |
@@ -1252,7 +1252,7 @@ Gene completeness (compleasm)
 | BUSCO duplicated | 5.2% | not on NCBI page | 24.22% | 24.76% |
 
 ## Key Observations
-- Ref 1 used the similar pipeline as I did (hifiasm followed by purge dups and Hi-C scaffolding). Its contig N50 (1.4 Mb) is close to my primary contig N50 both with or without HiC (~1.8 Mb). Since I have not done scaffolding yet, having similar N50 at contigs side is good sign.
+- Ref 1 used the similar pipeline (hifiasm followed by purge dups and Hi-C scaffolding) that I intended to use. I have now completed the first step. Its contig N50 (1.4 Mb) is close to my primary contig N50 both with or without HiC (~1.8 Mb). Since I have not done scaffolding yet, having similar N50 at contigs side is good sign.
 - Ref 1 is 2.2 Gb with 5.2% duplicated genes and 3,313 contigs. My primary assemblies have size of 2.81 Gb with ~24% duplicated genes with near about 10,000 contigs. 
 - Ref 2 (IscGN) have 15 chromosomes assembly and N50 of 208.1 Mb come using ALLHiC scaffolding. Its contig N50 is only 60.4 kb, with 50,837 contigs and a contig L50 of 11,987. My assemblies have more continuous contigs.
 
@@ -1261,7 +1261,7 @@ Gene completeness (compleasm)
 * I wanted see whether adding Hi-C to hifiasm improves the *Ixodes scapularis* assembly compared with HiFi-only. For the primary assembly, using Hi-C reads does not add anything at all: N50 was 1.861 vs 1.835 Mbp, total size 2.81 Gb in both, and BUSCO completeness 99.55% vs 99.47%. But, the importance of using Hi-C reads shows in the haplotype assemblies. hap1 duplication fell from 17.36% to 4.63%, and hap2 completeness rose from 91.01% to 97.51% when I used Hi-C reads. But the haplotypes became more unbalanced (1.86 vs 2.72 Gb, against 2.41 vs 2.13 Gb without Hi-C). So Hi-C improved haplotype quality unevenly. Primary reason behind this may be the Hi-C reads being from the separate project. 
 
 **Comparison and evaluation.** 
-* I made two comparisons to get my question answered i.e. with vs without Hi-C, and my primary assemblies vs the published references. My primary assemblies have contig N50 of about 1.8 Mbp, versus 1.4 Mb for GCF_016920785.2 and 60.4 kb for IscGN, so contiguity is similar with published work because. However, 24% duplicated genes and higher size of 2.81 Gb (vs 2.2 Gb/2.51Gb) show that there may be some gene got in primary assembly from both haplotypes. The lack of scaffolding leaves some areas unanswered.
+* I made two comparisons to get my question answered i.e. with vs without Hi-C, and my primary assemblies vs the published references. My primary assemblies have contig N50 of about 1.8 Mbp, versus 1.4 Mb for GCF_016920785.2 and 60.4 kb for IscGN, so contiguity is similar with published work. However, 24% duplicated genes and higher size of 2.81 Gb (vs 2.23 Gb/2.51Gb) show that there may be some gene got in primary assembly from both haplotypes. The lack of scaffolding leaves some areas unanswered.
 
 **Weakest part.** 
 * The Hi-C reads comes from the IscGN project, while the HiFi reads are from the Pal lab Project. Different individuals mean the Hi-C may not phase my HiFi reads well, which could explain the unbalanced haplotypes. Also, the reference BUSCO values (BUSCO 4.1.4, arachnida_odb10, n = 2,934) are not comparable to my compleasm odb12 values (n = 1,123), so that comparison is context only.
