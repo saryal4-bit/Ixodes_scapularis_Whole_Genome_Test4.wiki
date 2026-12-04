@@ -1249,7 +1249,7 @@ Gene completeness (compleasm)
 |---|---|---|---|---|
 | Assembly level | Scaffold (no assembled chromosomes) | Chromosome (13 autosomes + X + Y) | Contig | Contig |
 | Assembly method | hifiasm; purge_dups; Proximo Hi-C | hifiasm v0.16.1; ALLHiC | hifiasm (+Hi-C) | hifiasm (HiFi only) |
-| Genome size / total ungapped (Gb) | 2.2 | 2.5 | 2.81 | 2.81 |
+| Genome size / total ungapped (Gb) | 2.23 | 2.5 | 2.81 | 2.81 |
 | Number of scaffolds | 648 | 584 (569 unplaced) | 9,648 (= contigs) | 10,053 (= contigs) |
 | Scaffold N50 | 132.1 Mb | 208.1 Mb | 1.861 Mb | 1.835 Mb |
 | Scaffold L50 | 6 | 5 | 378 | 384 |
