@@ -438,6 +438,9 @@ Gene completeness (compleasm 0.2.10, arachnida_odb12, n = 1,123 BUSCOs)
 | Missing (M) | 3.12% (35) | 6.68% (75) | 0.27% (3) |
 | I | 0.00% (0) | 0.00% (0) | 0.00% (0) |
 
+
+<details>
+<summary><h2>4.1 Results from bbmap and compleasm files</h2></summary>
 ## 4.1 Results as in the bbmap and compleasm files
 
 Assembly statistics (BBMap stats.sh)
@@ -550,6 +553,7 @@ Gene completeness (compleasm)
 | M: Missing | 3.12% (35) | 6.68% (75) | 0.27% (3) |
 | N: Total BUSCOs | 1,123 | 1,123 | 1,123 |
 
+</details>
 
 # 5. Assembly with Hi-C
 
@@ -1001,6 +1005,8 @@ for ASM in ../../hifiasm_hic_sphinx/*p_ctg.fasta; do
 done
 ```
 </details>
+
+
 # 7. Results from Hifiasm with Hi-C reads
 
 Assembly statistics (BBMap)
@@ -1041,6 +1047,8 @@ Gene completeness (compleasm 0.2.10, `arachnida_odb12`, n = 1,123 BUSCOs)
 | Missing (M) | 4.01% (45) | 0.98% (11) | 0.18% (2) |
 | I | 0.00% (0) | 0.00% (0) | 0.00% (0) 
 
+<details>
+<summary><h2>Results from bbmap and compleasm files</h2></summary>
 ## 7.1 Results from bbmap and compleasm files
 
 Base composition
@@ -1149,6 +1157,9 @@ Gene completeness (compleasm)
 | I | 0.00% (0) | 0.00% (0) | 0.00% (0) |
 | M: Missing | 4.01% (45) | 0.98% (11) | 0.18% (2) |
 | N: Total BUSCOs | 1,123 | 1,123 | 1,123 |
+
+</details>
+<summary><h2>Results from bbmap and compleasm files</h2></summary>
 
 
 # 8. Comparison : hifiasm with Hi-C vs without Hi-C
