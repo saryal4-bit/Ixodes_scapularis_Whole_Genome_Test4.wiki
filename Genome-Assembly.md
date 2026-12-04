@@ -439,6 +439,11 @@ Gene completeness (compleasm 0.2.10, arachnida_odb12, n = 1,123 BUSCOs)
 | I | 0.00% (0) | 0.00% (0) | 0.00% (0) |
 
 ## Key observations
+- **Primary is the most contiguous and complete.** It has 10,053 contigs totalling 2,808.72 Mb, N50 1.835 Mbp (L50 384) and a largest contig of 13.70 Mb. 93.54% of the sequence is in contigs > 50 Kbp, and compleasm finds 99.47% of BUSCOs complete.
+- **Primary retains haplotigs.** 24.76% of BUSCOs are duplicated (278 genes), and the assembly is about 0.6 Gb larger than the 2.2 Gb reference.
+- **The haplotype assemblies are less contiguous and less complete.** hap1 is 2,412.94 Mb (15,843 contigs, N50 868.64 Kbp). hap2 is 2,132.46 Mb (9,004 contigs, N50 993.67 Kbp) and is missing 6.68% of BUSCOs (75 genes), so neither haplotype alone is a full genome.
+- **Duplication differs between haplotypes.** hap1 has 17.36% duplicated BUSCOs and hap2 has 9.44%, so phasing is uneven.
+- **All assemblies are contig-level.** There are no gaps (0% N), and GC is constant at about 46.3%.
 
 <details>
 <summary><h2>4.1 Results from bbmap and compleasm files</h2></summary>
@@ -1050,6 +1055,12 @@ Gene completeness (compleasm 0.2.10, `arachnida_odb12`, n = 1,123 BUSCOs)
 
 ## Key Observations
 
+- **Primary is nearly unchanged.** It has 9,648 contigs, 2,809.79 Mb, N50 1.861 Mbp and 99.55% complete BUSCOs, with 24.22% duplicated.
+- **The haplotypes are strongly unbalanced.** hap1 is 1,861.03 Mb and hap2 is 2,721.20 Mb. hap2 is larger than a single haplotype (about 2.2 Gb) should be, so it likely contains unphased or collapsed material.
+- **hap1 has the cleanest duplication.** Only 4.63% of BUSCOs are duplicated (52 genes), close to the reference's 5.2%. hap1 is also the least contiguous assembly: N50 695.98 Kbp, largest contig 9.03 Mb, no contigs ≥ 10 Mbp.
+- **hap2 is the most complete haplotype.** It has 97.51% complete BUSCOs and 0.98% missing, but 16.83% duplicated.
+- **Everything is still contig-level.** hifiasm uses Hi-C for phasing, not scaffolding, so no chromosome-scale structure is expected.
+
 <details>
 <summary><h2>7.1 Results from bbmap and compleasm files</h2></summary>
 ## 7.1 Results from bbmap and compleasm files
@@ -1261,3 +1272,18 @@ Gene completeness (compleasm)
 - **BUSCO caveat.** The reference and your values use different tools and lineage versions (BUSCO 4.1.4 odb10 vs compleasm odb12). Compare them only as a broad indication of high completeness. A fair test would rerun compleasm with arachnida_odb12 on both references.
 
 # 10. Reflection
+**Question and answer.** I asked whether adding Hi-C to hifiasm improves the *Ixodes scapularis* assembly compared with HiFi-only. For the primary assembly, it does not: N50 was 1.861 vs 1.835 Mbp, total size 2.81 Gb in both, and BUSCO completeness 99.55% vs 99.47%. The effect shows up only in the haplotype assemblies. hap1 duplication fell from 17.36% to 4.63%, and hap2 completeness rose from 91.01% to 97.51% (missing 6.68% → 0.98%). But the haplotypes became more unbalanced (1.86 vs 2.72 Gb, against 2.41 vs 2.13 Gb without Hi-C) and less contiguous (hap1 N50 696 vs 869 Kbp). So Hi-C improved haplotype quality unevenly, at some cost in contiguity.
+
+**Comparison and evaluation.** I made two comparisons: with vs without Hi-C, and my primaries vs the published references. My primaries have contig N50 of about 1.8 Mbp, versus 1.4 Mb for GCF_016920785.2 and 60.4 kb for IscGN, so contiguity is competitive with published work. However, 24% duplicated BUSCOs and 2.81 Gb (vs 2.2 Gb) show that haplotigs were not purged. The lack of scaffolding leaves my N50 about 70 times below Ref 1's scaffold N50 (132.1 Mb).
+
+**Weakest part.** The Hi-C data (SRR18358741) comes from the IscGN project, while the HiFi reads are from the Pal lab. Different individuals mean the Hi-C may not phase my HiFi reads well, which could explain the unbalanced haplotypes. I cannot separate a Hi-C effect from a sample-mismatch effect. Also, the reference BUSCO values (BUSCO 4.1.4, arachnida_odb10, n = 2,934) are not comparable to my compleasm odb12 values (n = 1,123), so that comparison is context only.
+
+**Strongest part.** The with-vs-without-Hi-C comparison is controlled: same HiFi reads, same tools and the same metrics (BBMap stats and compleasm) for all six assemblies. This makes the differences between the haplotype assemblies interpretable.
+
+**Changes from the November 19 plan.** The plan assumed Hi-C would be available in the Pal-lab BioProject (PRJNA678334). It was not, so I had to use external Hi-C data. This taught me to check data provenance before building a plan, because a plan that depends on matched data can fail when the data does not match. [Add any scope reductions you made for scaffolding or annotation.]
+
+**Next step.**
+1. Run purge_dups on the primary assembly to reduce size and duplication toward the reference.
+2. Rerun compleasm with arachnida_odb12 on both references for a fair comparison.
+3. Scaffold with YaHS and Juicebox (Option 3) to close the scaffold N50 gap.
+4. Test whether Hi-C from the same individual as the HiFi reads gives more balanced haplotypes.
