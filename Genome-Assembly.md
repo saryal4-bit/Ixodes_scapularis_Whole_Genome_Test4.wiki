@@ -438,6 +438,7 @@ Gene completeness (compleasm 0.2.10, arachnida_odb12, n = 1,123 BUSCOs)
 | Missing (M) | 3.12% (35) | 6.68% (75) | 0.27% (3) |
 | I | 0.00% (0) | 0.00% (0) | 0.00% (0) |
 
+## Key observations
 
 <details>
 <summary><h2>4.1 Results from bbmap and compleasm files</h2></summary>
@@ -1047,6 +1048,8 @@ Gene completeness (compleasm 0.2.10, `arachnida_odb12`, n = 1,123 BUSCOs)
 | Missing (M) | 4.01% (45) | 0.98% (11) | 0.18% (2) |
 | I | 0.00% (0) | 0.00% (0) | 0.00% (0) 
 
+## Key Observations
+
 <details>
 <summary><h2>7.1 Results from bbmap and compleasm files</h2></summary>
 ## 7.1 Results from bbmap and compleasm files
@@ -1178,7 +1181,7 @@ Gene completeness (compleasm)
 | Contigs ≥ 10 Mbp | 0 | 2 | 1 | 1 | 7 | 7 |
 | GC (%) | 46.20 | 46.25 | 46.30 | 46.26 | 46.27 | 46.27 |
 
-### Gene completeness (compleasm, arachnida_odb12, n = 1,123)
+## Gene completeness (compleasm, arachnida_odb12, n = 1,123)
 
 | Category | hap1 (+Hi-C) | hap1 (no Hi-C) | hap2 (+Hi-C) | hap2 (no Hi-C) | Primary (+Hi-C) | Primary (no Hi-C) |
 |---|---|---|---|---|---|---|
@@ -1188,7 +1191,7 @@ Gene completeness (compleasm)
 | Fragmented (F) | 1.96% | 2.14% | 1.51% | 2.32% | 0.27% | 0.27% |
 | Missing (M) | 4.01% | 3.12% | 0.98% | 6.68% | 0.18% | 0.27% |
 
-With Reference (published genome
+
 ## Gene completeness comparison (reference vs assemblies)
 
 | Category | Reference (GCF_016920785.2)* | hap1 (+Hi-C) | hap1 (no Hi-C) | hap2 (+Hi-C) | hap2 (no Hi-C) | Primary (+Hi-C) | Primary (no Hi-C) |
@@ -1202,12 +1205,12 @@ With Reference (published genome
 
 \*Reference values are from the NCBI genome page. They were generated with a different BUSCO version and lineage dataset than the assemblies, so they are shown for context only and are not directly comparable.
 
-### Observations
+## Key Observations
 - The reference is a merged, haploid-style assembly, so its duplication is low (5.2%). Your primary assemblies have ~24% duplicated BUSCOs, which supports retained haplotigs.
 - Completeness of the primary assemblies (99.5%) is similar to the reference (98.8%). It is slightly higher, but the gene sets differ, so this should not be over-interpreted.
 - Only the hap1 (+Hi-C) assembly has a duplication level (4.63%) close to the reference (5.2%), consistent with cleaner haplotype separation there.
 
-### Genome Size
+# 8.Genome Size
 
 ## Genome size (Gb)
 
@@ -1221,7 +1224,7 @@ With Reference (published genome
 | Primary | 2.81 | 2.81 |
 
 
-### Key observations
+## Key observations
 
 - **Primary assembly is essentially unchanged by Hi-C.** Size (~2.81 Gb), N50 (1.86 vs 1.84 Mbp), max contig (13.70 Mb) and BUSCO completeness (99.55% vs 99.47%) are nearly identical.
 - **Haplotype assemblies differ most.** With Hi-C, hap1 is 1.86 Gb and hap2 is 2.72 Gb (strongly unbalanced). Without Hi-C they are 2.41 Gb and 2.13 Gb. The combined hap1 + hap2 size is similar (4.58 vs 4.55 Gb).
@@ -1231,7 +1234,7 @@ With Reference (published genome
 
 
 
-# 8. Comparison with published Genome
+# 9. Comparison with published Genome
 ## Comparison with published *Ixodes scapularis* reference genomes (NCBI)
 
 | Metric | Ref 1: ASM1692078v2 (GCF_016920785.2) | Ref 2: IscGN (GCA_031841145.2) | Mine: Primary (+Hi-C) | Mine: Primary (no Hi-C) |
@@ -1252,10 +1255,12 @@ With Reference (published genome
 | BUSCO complete | 98.8% (BUSCO 4.1.4, arachnida_odb10, n = 2,934) | not on NCBI page | 99.55% (compleasm, arachnida_odb12, n = 1,123) | 99.47% (compleasm, arachnida_odb12, n = 1,123) |
 | BUSCO duplicated | 5.2% | not on NCBI page | 24.22% | 24.76% |
 
-### Explanation
+## Key Observations
 - **Ref 1 used the same core pipeline as you.** It was built with hifiasm, followed by purge_dups and Hi-C scaffolding. Its contig N50 (1.4 Mb) is close to your primary contig N50 (~1.8 Mb), so your contig-level result is on par with a published assembly.
 - **Size and duplication are the main difference from Ref 1.** Ref 1 is 2.2 Gb with 5.2% duplicated BUSCOs and 3,313 contigs. Your primaries are 2.81 Gb with ~24% duplicated BUSCOs and ~10,000 contigs. The ~0.6 Gb excess and the high duplication point to uncollapsed haplotigs. Running purge_dups should bring size, contig count and duplication closer to Ref 1.
 - **Scaffolding is the main difference from both references.** Ref 1 reaches a scaffold N50 of 132.1 Mb and IscGN 208.1 Mb. Your contig-level N50 is ~1.8 Mb, about 70 times smaller than Ref 1 and 110 times smaller than IscGN. Your assemblies are unscaffolded, so Hi-C scaffolding (Juicebox/YaHS, Option 3) would close this gap.
 - **IscGN has the best chromosome-scale structure but poor contigs.** Its 15 chromosomes and N50 of 208.1 Mb come from ALLHiC scaffolding. Its contig N50 is only 60.4 kb, with 50,837 contigs and a contig L50 of 11,987. Your assemblies are far more contiguous at the contig level, and IscGN is far better scaffolded. IscGN is also larger (2.5 Gb), and 569 of its 584 scaffolds are unplaced.
 - **Hi-C vs no Hi-C.** Your two primaries are nearly identical. In hifiasm, Hi-C is used for phasing, not scaffolding, so any benefit shows up in the hap1/hap2 assemblies.
 - **BUSCO caveat.** The reference and your values use different tools and lineage versions (BUSCO 4.1.4 odb10 vs compleasm odb12). Compare them only as a broad indication of high completeness. A fair test would rerun compleasm with arachnida_odb12 on both references.
+
+# 10. Reflection
