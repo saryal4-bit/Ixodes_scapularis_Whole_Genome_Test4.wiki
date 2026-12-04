@@ -1230,7 +1230,7 @@ Gene completeness (compleasm)
 - Haplotype assemblies differ most when using Hi-C or not. With Hi-C, hap1 is 1.86 Gb and hap2 is 2.72 Gb. Without Hi-C hap1 and hap2 are 2.41 Gb and 2.13 Gb which seems reasonable. Also, the Contiguity of the haplotype assemblies is higher without Hi-C (N50 869/994 Kbp vs 696/795 Kbp). It might be due to the Hi-C that I used are from different project. 
 
 
-# 8. Comparison with published Genome
+# 9. Comparison with published Genome
 ## Comparison with published *Ixodes scapularis* reference genomes (NCBI)
 
 | Metric | Ref 1: ASM1692078v2 (GCF_016920785.2) Pal lab | Ref 2: IscGN (GCA_031841145.2) | Mine: Primary (+Hi-C) | Mine: Primary (no Hi-C) |
@@ -1256,7 +1256,7 @@ Gene completeness (compleasm)
 - Ref 1 is 2.2 Gb with 5.2% duplicated genes and 3,313 contigs. My primary assemblies have size of 2.81 Gb with ~24% duplicated genes with near about 10,000 contigs. 
 - Ref 2 (IscGN) have 15 chromosomes assembly and N50 of 208.1 Mb come using ALLHiC scaffolding. Its contig N50 is only 60.4 kb, with 50,837 contigs and a contig L50 of 11,987. My assemblies have more continuous contigs.
 
-# 9. Reflection
+# 10. Reflection
 **Question: Does Hi-C reads improves the hifiasm assembly?**
 * I wanted see whether adding Hi-C to hifiasm improves the *Ixodes scapularis* assembly compared with HiFi-only. For the primary assembly, using Hi-C reads does not add anything at all: N50 was 1.861 vs 1.835 Mbp, total size 2.81 Gb in both, and BUSCO completeness 99.55% vs 99.47%. But, the importance of using Hi-C reads shows in the haplotype assemblies. hap1 duplication fell from 17.36% to 4.63%, and hap2 completeness rose from 91.01% to 97.51% when I used Hi-C reads. But the haplotypes became more unbalanced (1.86 vs 2.72 Gb, against 2.41 vs 2.13 Gb without Hi-C). So Hi-C improved haplotype quality unevenly. Primary reason behind this may be the Hi-C reads being from the separate project. 
 
